@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/react";
 import { display, sans, mono } from "./fonts";
 import { ThemeProvider } from "./components/ThemeProvider";
@@ -9,15 +9,21 @@ import "./globals.css";
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://hasnainshahriar.vercel.app";
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F8FAFC" },
+    { media: "(prefers-color-scheme: dark)", color: "#101827" },
+  ],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default:
-      "Hasnain Shahriar — Penetration Tester | Web Application Security | Reverse Engineering",
-    template: "%s — Hasnain Shahriar",
+    default: "Hasnain Shahriar | Cybersecurity Portfolio",
+    template: "%s | Hasnain Shahriar",
   },
   description:
-    "Portfolio of Hasnain Shahriar — Cybersecurity Researcher & Penetration Tester specializing in Web Application Security, Digital Forensics, Reverse Engineering, and AI-Assisted Development.",
+    "Official portfolio of Hasnain Shahriar — focused on penetration testing, web application security, vulnerability research, and reverse engineering.",
   keywords: [
     "Hasnain Shahriar",
     "Penetration Tester",
@@ -38,18 +44,16 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: SITE_URL,
-    siteName: "Hasnain Shahriar — Security Portfolio",
-    title:
-      "Hasnain Shahriar — Penetration Tester | Web Application Security | Reverse Engineering",
+    siteName: "Hasnain Shahriar | Cybersecurity Portfolio",
+    title: "Hasnain Shahriar | Cybersecurity Portfolio",
     description:
-      "Cybersecurity Researcher & Penetration Tester focusing on Web App Security, Digital Forensics, Reverse Engineering, and AI-Assisted Development.",
+      "Official portfolio of Hasnain Shahriar — focused on penetration testing, web application security, vulnerability research, and reverse engineering.",
   },
   twitter: {
     card: "summary_large_image",
-    title:
-      "Hasnain Shahriar — Penetration Tester | Web Application Security | Reverse Engineering",
+    title: "Hasnain Shahriar | Cybersecurity Portfolio",
     description:
-      "Cybersecurity Researcher · VAPT · Digital Forensics · Reverse Engineering · AI-Assisted Dev",
+      "Official portfolio of Hasnain Shahriar — focused on penetration testing, web application security, vulnerability research, and reverse engineering.",
   },
   robots: { index: true, follow: true },
   alternates: {

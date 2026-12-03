@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const size = { width: 64, height: 64 };
+export const size = { width: 32, height: 32 };
 export const contentType = "image/png";
 
 export default function Icon() {
@@ -13,31 +13,21 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0B1112",
-          borderRadius: 14,
-          border: "2px solid #FF5C00",
-          position: "relative",
+          background: "#101827",
+          borderRadius: 7,
+          border: "1px solid rgba(101, 200, 208, 0.4)",
         }}
       >
-        {/* Subtle orange glow inside */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            background: "radial-gradient(circle at center, rgba(255, 92, 0, 0.25) 0%, transparent 70%)",
-          }}
-        />
         <div
           style={{
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            color: "#FF5C00",
-            fontSize: 28,
-            fontWeight: 800,
-            fontFamily: "monospace",
-            letterSpacing: -1,
-            textShadow: "0 0 10px rgba(255, 92, 0, 0.6)",
+            color: "#65C8D0",
+            fontSize: 15,
+            fontWeight: 700,
+            fontFamily: "sans-serif",
+            letterSpacing: -0.5,
           }}
         >
           HS

@@ -13,30 +13,21 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0B1112",
-          borderRadius: 40,
-          border: "6px solid #FF5C00",
-          position: "relative",
+          background: "#101827",
+          borderRadius: 38,
+          border: "4px solid rgba(101, 200, 208, 0.4)",
         }}
       >
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            background: "radial-gradient(circle at center, rgba(255, 92, 0, 0.3) 0%, transparent 70%)",
-          }}
-        />
         <div
           style={{
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            color: "#FF5C00",
+            color: "#65C8D0",
             fontSize: 82,
-            fontWeight: 800,
-            fontFamily: "monospace",
-            letterSpacing: -3,
-            textShadow: "0 0 24px rgba(255, 92, 0, 0.7)",
+            fontWeight: 700,
+            fontFamily: "sans-serif",
+            letterSpacing: -2,
           }}
         >
           HS
