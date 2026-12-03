@@ -6,17 +6,42 @@
   --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-:root {
-  --bg-main: #0B1112;
-  --bg-secondary: #101A1B;
-  --bg-card: #142122;
-  --bg-elevated: #1B2B2D;
-  --accent-primary: #00E5C3;
-  --accent-secondary: #35BDF2;
-  --text-main: #E8F1EF;
-  --text-muted: #91A5A1;
-  --border-subtle: rgba(0, 229, 195, 0.12);
-  --border-hover: rgba(0, 229, 195, 0.35);
+/* ===== THEME VARIABLES ===== */
+:root,
+html.light {
+  --bg-main: #F8FAFC;
+  --bg-secondary: #F1F5F9;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #E2E8F0;
+  --accent-primary: #0F8B9D;
+  --accent-secondary: #1A9FB5;
+  --text-main: #172033;
+  --text-muted: #5A6A7A;
+  --text-subtle: #8A9AB0;
+  --border-subtle: rgba(15, 139, 157, 0.12);
+  --border-hover: rgba(15, 139, 157, 0.35);
+  --selection-bg: rgba(15, 139, 157, 0.2);
+  --selection-text: #0F8B9D;
+  --card-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --card-shadow-hover: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+}
+
+html.dark {
+  --bg-main: #101827;
+  --bg-secondary: #162032;
+  --bg-card: #172338;
+  --bg-elevated: #1E2D42;
+  --accent-primary: #65C8D0;
+  --accent-secondary: #85D8DF;
+  --text-main: #E8EEF6;
+  --text-muted: #8EA4B8;
+  --text-subtle: #6B8299;
+  --border-subtle: rgba(101, 200, 208, 0.12);
+  --border-hover: rgba(101, 200, 208, 0.35);
+  --selection-bg: rgba(101, 200, 208, 0.2);
+  --selection-text: #65C8D0;
+  --card-shadow: 0 1px 3px rgba(0,0,0,0.3), 0 1px 2px rgba(0,0,0,0.2);
+  --card-shadow-hover: 0 4px 12px rgba(0,0,0,0.4), 0 2px 4px rgba(0,0,0,0.3);
 }
 
 html {
@@ -33,62 +58,62 @@ body {
   overflow-x: hidden;
 }
 
-/* ============ TYPOGRAPHY UTILITIES ============ */
-h1, h2, h3, h4, .font-heading {
+/* ===== TYPOGRAPHY ===== */
+h1, h2, h3, h4, .font-display {
   font-family: var(--font-display);
 }
 
-code, kbd, pre, .font-tech {
+code, kbd, pre, .font-mono {
   font-family: var(--font-mono);
 }
 
-/* ============ TECHNICAL GRID PATTERN ============ */
-.teal-grid {
-  background-image: 
-    linear-gradient(to right, rgba(0, 229, 195, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 229, 195, 0.04) 1px, transparent 1px);
+/* ===== SUBTLE GRID PATTERN ===== */
+.subtle-grid {
+  background-image:
+    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
-/* ============ CUSTOM SCROLLBAR ============ */
+/* ===== CUSTOM SCROLLBAR ===== */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0B1112;
+  background: var(--bg-main);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1B2B2D;
+  background: var(--bg-elevated);
   border-radius: 4px;
-  border: 1px solid rgba(0, 229, 195, 0.2);
+  border: 1px solid var(--border-subtle);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #00E5C3;
+  background: var(--accent-primary);
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: #1B2B2D #0B1112;
+  scrollbar-color: var(--bg-elevated) var(--bg-main);
 }
 
-/* ============ SELECTION ============ */
+/* ===== SELECTION ===== */
 ::selection {
-  background: rgba(0, 229, 195, 0.25);
-  color: #00E5C3;
+  background: var(--selection-bg);
+  color: var(--selection-text);
 }
 
-/* ============ FOCUS ============ */
+/* ===== FOCUS ===== */
 :focus-visible {
-  outline: 2px solid #00E5C3;
+  outline: 2px solid var(--accent-primary);
   outline-offset: 2px;
   border-radius: 4px;
 }
 
-/* ============ REDUCED MOTION ============ */
+/* ===== REDUCED MOTION ===== */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {

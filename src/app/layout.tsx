@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/react";
 import { display, sans, mono } from "./fonts";
+import { ThemeProvider } from "./components/ThemeProvider";
+import SecOpsHeader from "./components/SecOpsHeader";
+import SecOpsFooter from "./components/SecOpsFooter";
 import "./globals.css";
 
 const SITE_URL =
@@ -9,25 +12,25 @@ const SITE_URL =
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Hasnain Shahriar — Cybersecurity Researcher | Penetration Tester | WordPress Security",
+    default:
+      "Hasnain Shahriar — Penetration Tester | Web Application Security | Reverse Engineering",
     template: "%s — Hasnain Shahriar",
   },
   description:
-    "Personal Cybersecurity Portfolio of Hasnain Shahriar. Cybersecurity Researcher & Penetration Tester focusing on WordPress Malware Removal, Web App Pentesting, System Security, and OSINT.",
+    "Portfolio of Hasnain Shahriar — Cybersecurity Researcher & Penetration Tester specializing in Web Application Security, Digital Forensics, Reverse Engineering, and AI-Assisted Development.",
   keywords: [
     "Hasnain Shahriar",
-    "Cybersecurity Researcher",
     "Penetration Tester",
-    "WordPress Security",
-    "WordPress Malware Removal",
-    "Web Application Penetration Testing",
-    "System Hacking",
-    "Linux Security",
-    "OSINT",
-    "Reconnaissance",
+    "Web Application Security",
+    "Reverse Engineering",
+    "Digital Forensics",
+    "Cybersecurity Researcher",
+    "AI-Assisted Development",
+    "VAPT",
     "OWASP Top 10",
     "Burp Suite",
-    "GoEdu Vulnerability Discovery",
+    "JARVIS Hybrid AI",
+    "Shahriar AI",
   ],
   authors: [{ name: "Hasnain Shahriar", url: "https://github.com/simplyshahriar" }],
   creator: "Hasnain Shahriar",
@@ -35,19 +38,23 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: SITE_URL,
-    siteName: "Hasnain Shahriar — Cybersecurity Portfolio",
-    title: "Hasnain Shahriar — Cybersecurity Researcher | Penetration Tester",
+    siteName: "Hasnain Shahriar — Security Portfolio",
+    title:
+      "Hasnain Shahriar — Penetration Tester | Web Application Security | Reverse Engineering",
     description:
-      "Cybersecurity Researcher & Penetration Tester focusing on WordPress Malware Removal, Web Application Security, System Hacking, and OSINT.",
+      "Cybersecurity Researcher & Penetration Tester focusing on Web App Security, Digital Forensics, Reverse Engineering, and AI-Assisted Development.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hasnain Shahriar — Cybersecurity Researcher | Penetration Tester",
+    title:
+      "Hasnain Shahriar — Penetration Tester | Web Application Security | Reverse Engineering",
     description:
-      "WordPress Security | Web Application Penetration Testing | System Hacking | OSINT",
+      "Cybersecurity Researcher · VAPT · Digital Forensics · Reverse Engineering · AI-Assisted Dev",
   },
   robots: { index: true, follow: true },
-  icons: { icon: "/icon", apple: "/apple-icon" },
+  alternates: {
+    canonical: SITE_URL,
+  },
 };
 
 export default function RootLayout({
@@ -59,8 +66,15 @@ export default function RootLayout({
       className={`${display.variable} ${sans.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
-      <body className="bg-[#0B1112] text-[#E8F1EF] font-sans selection:bg-[#00E5C3]/20 selection:text-[#00E5C3]" suppressHydrationWarning>
-        {children}
+      <body
+        className="bg-[var(--bg-main)] text-[var(--text-main)] font-sans selection:bg-[var(--selection-bg)] selection:text-[var(--selection-text)]"
+        suppressHydrationWarning
+      >
+        <ThemeProvider>
+          <SecOpsHeader />
+          {children}
+          <SecOpsFooter />
+        </ThemeProvider>
         <Analytics />
       </body>
     </html>
