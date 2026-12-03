@@ -6,6 +6,7 @@ export type Project = {
   description: string;
   status: string;
   tags: string[];
+  repoUrl?: string;
   longDescription?: string;
   target?: string;
   activity?: string;
@@ -18,6 +19,7 @@ export type Project = {
   findings?: string[];
   links?: { label: string; href: string }[];
   started?: string;
+  completed?: string;
 };
 
 export const projects: Project[] = [

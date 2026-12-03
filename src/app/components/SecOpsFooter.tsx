@@ -1,79 +1,71 @@
 export default function SecOpsFooter() {
   return (
-    <footer className="border-t border-[#00E5C3]/15 bg-[#0B1112] py-12 text-[#91A5A1]">
+    <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-12 text-[var(--text-muted)]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-8 md:grid-cols-4 sm:grid-cols-2">
-          
+
           {/* Identity */}
           <div className="space-y-3">
-            <p className="font-display text-base font-bold text-[#E8F1EF]">
+            <p className="font-display text-base font-bold text-[var(--text-main)]">
               Hasnain Shahriar
             </p>
-            <p className="text-xs leading-relaxed text-[#91A5A1]">
+            <p className="text-xs leading-relaxed text-[var(--text-muted)]">
               Cybersecurity Researcher exploring Web Application Security, Reverse Engineering, Digital Forensics, and AI-assisted workflows.
-            </p>
-            <p className="font-mono text-[11px] text-[#00E5C3]">
-              Primary: Web Application Security
             </p>
           </div>
 
-          {/* Site Navigation */}
+          {/* Navigation */}
           <div className="space-y-2 font-mono text-xs">
-            <p className="font-bold uppercase tracking-wider text-[#E8F1EF]">Navigation</p>
+            <p className="font-bold uppercase tracking-wider text-[var(--text-main)]">Navigation</p>
             <ul className="space-y-1.5">
-              <li><a href="#about" className="hover:text-[#00E5C3]">About Me</a></li>
-              <li><a href="#specializations" className="hover:text-[#00E5C3]">Specializations</a></li>
-              <li><a href="#stack" className="hover:text-[#00E5C3]">Technology Stack</a></li>
-              <li><a href="#projects" className="hover:text-[#00E5C3]">Projects & Labs</a></li>
-              <li><a href="#research" className="hover:text-[#00E5C3]">Research Journey</a></li>
+              <li><a href="#about" className="hover:text-[var(--accent-primary)] transition-colors">About</a></li>
+              <li><a href="#expertise" className="hover:text-[var(--accent-primary)] transition-colors">Expertise</a></li>
+              <li><a href="#tools" className="hover:text-[var(--accent-primary)] transition-colors">Tech Stack</a></li>
+              <li><a href="#projects" className="hover:text-[var(--accent-primary)] transition-colors">Projects</a></li>
+              <li><a href="#certifications" className="hover:text-[var(--accent-primary)] transition-colors">Certifications</a></li>
+              <li><a href="#journey" className="hover:text-[var(--accent-primary)] transition-colors">Research</a></li>
+              <li><a href="#contact" className="hover:text-[var(--accent-primary)] transition-colors">Contact</a></li>
             </ul>
           </div>
 
           {/* Focus Areas */}
           <div className="space-y-2 font-mono text-xs">
-            <p className="font-bold uppercase tracking-wider text-[#E8F1EF]">Core Pillars</p>
+            <p className="font-bold uppercase tracking-wider text-[var(--text-main)]">Core Pillars</p>
             <ul className="space-y-1.5">
-              <li><span className="text-[#00E5C3]">Web Application Security</span></li>
+              <li><span className="text-[var(--accent-primary)]">Web Application Security</span></li>
               <li><span>Reverse Engineering</span></li>
-              <li><span>Digital Forensics & IR</span></li>
+              <li><span>Digital Forensics &amp; IR</span></li>
               <li><span>AI-Assisted Development</span></li>
             </ul>
           </div>
 
-          {/* Channels */}
+          {/* Connect */}
           <div className="space-y-2 font-mono text-xs">
-            <p className="font-bold uppercase tracking-wider text-[#E8F1EF]">Connect</p>
+            <p className="font-bold uppercase tracking-wider text-[var(--text-main)]">Connect</p>
             <ul className="space-y-1.5">
               <li>
-                <a href="https://github.com/simplyshahriar" target="_blank" rel="noopener noreferrer" className="hover:text-[#00E5C3]">
-                  GitHub / simplyshahriar ↗
+                <a href="https://github.com/simplyshahriar" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--accent-primary)] transition-colors">
+                  GitHub ↗
                 </a>
               </li>
               <li>
-                <a href="https://www.linkedin.com/in/hasnainshahriar/" target="_blank" rel="noopener noreferrer" className="hover:text-[#00E5C3]">
-                  LinkedIn / in/hasnainshahriar ↗
+                <a href="https://www.linkedin.com/in/hasnainshahriar/" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--accent-primary)] transition-colors">
+                  LinkedIn ↗
                 </a>
               </li>
               <li>
-                <a href="https://www.facebook.com/simplyshahriar" target="_blank" rel="noopener noreferrer" className="hover:text-[#00E5C3]">
-                  Facebook / simplyshahriar ↗
-                </a>
-              </li>
-              <li>
-                <a href="https://www.instagram.com/simplyshahriar/" target="_blank" rel="noopener noreferrer" className="hover:text-[#00E5C3]">
-                  Instagram / @simplyshahriar ↗
+                <a href="https://www.instagram.com/simplyshahriar/" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--accent-primary)] transition-colors">
+                  Instagram ↗
                 </a>
               </li>
             </ul>
           </div>
-
         </div>
 
-        {/* Bottom */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/[0.06] pt-6 font-mono text-xs sm:flex-row text-[#91A5A1]">
-          <p>© 2026 Hasnain Shahriar. Built with Next.js, Tailwind CSS &amp; TypeScript.</p>
-          <div className="flex items-center gap-2 text-[#00E5C3]">
-            <span className="h-2 w-2 rounded-full bg-[#00E5C3] animate-pulse" />
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-6 font-mono text-xs text-[var(--text-muted)] sm:flex-row">
+          <p>© 2026 Hasnain Shahriar. Built with Next.js &amp; TypeScript.</p>
+          <div className="flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-primary)] animate-pulse" />
             <span>Learning in Public · Responsible Security Research</span>
           </div>
         </div>

@@ -31,32 +31,32 @@ export default async function ProjectPage({
   if (!project) notFound();
 
   return (
-    <main className="min-h-screen bg-[#0B1112] text-[#E8F1EF] py-16 px-4 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-[var(--bg-main)] text-[var(--text-main)] py-16 px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-4xl space-y-8">
-        
+
         {/* Navigation Breadcrumb */}
-        <div className="flex items-center justify-between border-b border-[#00E5C3]/15 pb-4 text-xs font-mono">
+        <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-4 text-xs font-mono">
           <Link
             href="/#projects"
-            className="inline-flex items-center gap-1.5 text-[#00E5C3] hover:underline"
+            className="inline-flex items-center gap-1.5 text-[var(--accent-primary)] hover:underline"
           >
             <span>← Return to Projects</span>
           </Link>
 
-          <span className="text-[#91A5A1]">
+          <span className="text-[var(--text-muted)]">
             PROJECT REF: {project.number} {"//"} {project.category}
           </span>
         </div>
 
         {/* Header Block */}
         <div>
-          <div className="inline-block rounded bg-[#00E5C3]/10 border border-[#00E5C3]/30 px-2.5 py-0.5 text-xs font-mono text-[#00E5C3] mb-3">
+          <div className="inline-block rounded bg-[var(--accent-primary)]/10 border border-[var(--accent-primary)]/30 px-2.5 py-0.5 text-xs font-mono text-[var(--accent-primary)] mb-3">
             STATUS: {project.status}
           </div>
-          <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#E8F1EF]">
+          <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[var(--text-main)]">
             {project.title}
           </h1>
-          <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#91A5A1]">
+          <p className="mt-4 text-sm sm:text-base leading-relaxed text-[var(--text-muted)]">
             {project.description}
           </p>
         </div>
@@ -66,7 +66,7 @@ export default async function ProjectPage({
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded border border-white/[0.08] bg-[#142122] px-2.5 py-1 text-[#00E5C3]"
+              className="rounded border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-2.5 py-1 text-[var(--accent-primary)]"
             >
               #{tag}
             </span>
@@ -74,47 +74,47 @@ export default async function ProjectPage({
         </div>
 
         {/* Detailed Sections */}
-        <div className="space-y-6 border-t border-white/[0.08] pt-6">
+        <div className="space-y-6 border-t border-[var(--border-subtle)] pt-6">
           {project.target && (
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="rounded-xl border border-white/[0.08] bg-[#142122] p-5 space-y-1">
-                <span className="font-mono text-[10px] uppercase text-[#00E5C3]">Target Platform</span>
-                <p className="font-display text-base font-semibold text-[#E8F1EF]">{project.target}</p>
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 space-y-1">
+                <span className="font-mono text-[10px] uppercase text-[var(--accent-primary)]">Target Platform</span>
+                <p className="font-display text-base font-semibold text-[var(--text-main)]">{project.target}</p>
               </div>
-              <div className="rounded-xl border border-white/[0.08] bg-[#142122] p-5 space-y-1">
-                <span className="font-mono text-[10px] uppercase text-[#35BDF2]">Assessment Activity</span>
-                <p className="font-display text-base font-semibold text-[#E8F1EF]">{project.activity}</p>
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 space-y-1">
+                <span className="font-mono text-[10px] uppercase text-[var(--accent-secondary)]">Assessment Activity</span>
+                <p className="font-display text-base font-semibold text-[var(--text-main)]">{project.activity}</p>
               </div>
             </div>
           )}
 
           {project.methodology && (
-            <div className="rounded-xl border border-white/[0.08] bg-[#142122] p-5 space-y-1">
-              <span className="font-mono text-[10px] uppercase text-[#00E5C3]">Testing Methodology</span>
-              <p className="text-sm text-[#E8F1EF]">{project.methodology}</p>
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 space-y-1">
+              <span className="font-mono text-[10px] uppercase text-[var(--accent-primary)]">Testing Methodology</span>
+              <p className="text-sm text-[var(--text-main)]">{project.methodology}</p>
             </div>
           )}
 
           {project.longDescription && (
-            <div className="rounded-xl border border-white/[0.08] bg-[#142122] p-6 space-y-2">
-              <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#00E5C3]">
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 space-y-2">
+              <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--accent-primary)]">
                 Project Scope &amp; Overview
               </h2>
-              <p className="text-sm leading-relaxed text-[#91A5A1]">
+              <p className="text-sm leading-relaxed text-[var(--text-muted)]">
                 {project.longDescription}
               </p>
             </div>
           )}
 
           {project.objectives && project.objectives.length > 0 && (
-            <div className="rounded-xl border border-white/[0.08] bg-[#142122] p-6 space-y-3">
-              <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#00E5C3]">
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 space-y-3">
+              <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--accent-primary)]">
                 Core Objectives
               </h2>
-              <ul className="space-y-2 text-sm text-[#91A5A1]">
+              <ul className="space-y-2 text-sm text-[var(--text-muted)]">
                 {project.objectives.map((obj) => (
                   <li key={obj} className="flex gap-2">
-                    <span className="text-[#00E5C3]">▸</span>
+                    <span className="text-[var(--accent-primary)]">▸</span>
                     <span>{obj}</span>
                   </li>
                 ))}
@@ -123,14 +123,14 @@ export default async function ProjectPage({
           )}
 
           {project.approach && project.approach.length > 0 && (
-            <div className="rounded-xl border border-white/[0.08] bg-[#142122] p-6 space-y-3">
-              <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#35BDF2]">
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 space-y-3">
+              <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--accent-secondary)]">
                 Testing Approach &amp; Methodology
               </h2>
-              <ul className="space-y-2 text-sm text-[#91A5A1]">
+              <ul className="space-y-2 text-sm text-[var(--text-muted)]">
                 {project.approach.map((app) => (
                   <li key={app} className="flex gap-2">
-                    <span className="text-[#35BDF2]">▸</span>
+                    <span className="text-[var(--accent-secondary)]">▸</span>
                     <span>{app}</span>
                   </li>
                 ))}
@@ -139,14 +139,14 @@ export default async function ProjectPage({
           )}
 
           {project.findings && project.findings.length > 0 && (
-            <div className="rounded-xl border border-[#00E5C3]/20 bg-[#142122] p-6 space-y-3">
-              <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#00E5C3]">
+            <div className="rounded-xl border border-[var(--accent-primary)]/20 bg-[var(--bg-card)] p-6 space-y-3">
+              <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--accent-primary)]">
                 Key Findings &amp; Outcomes
               </h2>
-              <ul className="space-y-2 text-sm text-[#91A5A1]">
+              <ul className="space-y-2 text-sm text-[var(--text-muted)]">
                 {project.findings.map((f) => (
                   <li key={f} className="flex gap-2">
-                    <span className="text-[#00E5C3]">✓</span>
+                    <span className="text-[var(--accent-primary)]">✓</span>
                     <span>{f}</span>
                   </li>
                 ))}
@@ -156,10 +156,10 @@ export default async function ProjectPage({
         </div>
 
         {/* Back Link */}
-        <div className="pt-8 border-t border-white/[0.08] text-center font-mono text-xs">
+        <div className="pt-8 border-t border-[var(--border-subtle)] text-center font-mono text-xs">
           <Link
             href="/#projects"
-            className="inline-block rounded border border-[#00E5C3] bg-[#00E5C3] px-6 py-2.5 font-semibold text-[#0B1112] hover:bg-[#35BDF2] hover:border-[#35BDF2]"
+            className="inline-block rounded border border-[var(--accent-primary)] bg-[var(--accent-primary)] px-6 py-2.5 font-semibold text-[var(--bg-main)] hover:bg-[var(--accent-secondary)] hover:border-[var(--accent-secondary)]"
           >
             ← Back to Projects Showcase
           </Link>
