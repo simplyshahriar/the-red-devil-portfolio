@@ -48,32 +48,7 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   icons: { icon: "/icon", apple: "/apple-icon" },
-  other: { 'theme-color': '#0B1112' },
 };
-
-const JSON_LD = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Hasnain Shahriar",
-  url: SITE_URL,
-  jobTitle: "Cybersecurity Researcher & Penetration Tester",
-  description:
-    "Cybersecurity Researcher & Penetration Tester focusing on WordPress Malware Removal, Web App Pentesting, System Security, and OSINT.",
-  sameAs: [
-    "https://github.com/simplyshahriar",
-    "https://www.linkedin.com/in/hasnainshahriar/",
-    "https://www.facebook.com/simplyshahriar",
-    "https://www.instagram.com/simplyshahriar/",
-  ],
-  knowsAbout: [
-    "Web Application Security",
-    "Penetration Testing",
-    "WordPress Security",
-    "OSINT",
-    "Network Security",
-    "Malware Analysis",
-  ],
-});
 
 export default function RootLayout({
   children,
@@ -82,20 +57,9 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${display.variable} ${sans.variable} ${mono.variable}`}
+      suppressHydrationWarning
     >
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON_LD }}
-        />
-      </head>
-      <body className="bg-[#0B1112] text-[#E8F1EF] font-sans selection:bg-[#FF5C00]/20 selection:text-[#FF5C00]" suppressHydrationWarning>
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[60] focus:bg-[#FF5C00] focus:text-[#0B1112] focus:px-4 focus:py-2 focus:font-mono focus:text-sm focus:font-bold"
-        >
-          Skip to main content
-        </a>
+      <body className="bg-[#0B1112] text-[#E8F1EF] font-sans selection:bg-[#00E5C3]/20 selection:text-[#00E5C3]" suppressHydrationWarning>
         {children}
         <Analytics />
       </body>

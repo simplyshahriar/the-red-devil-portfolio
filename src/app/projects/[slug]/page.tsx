@@ -35,10 +35,10 @@ export default async function ProjectPage({
       <div className="mx-auto max-w-4xl space-y-8">
         
         {/* Navigation Breadcrumb */}
-        <div className="flex items-center justify-between border-b border-[#FF5C00]/15 pb-4 text-xs font-mono">
+        <div className="flex items-center justify-between border-b border-[#00E5C3]/15 pb-4 text-xs font-mono">
           <Link
             href="/#projects"
-            className="inline-flex items-center gap-1.5 text-[#FF5C00] hover:underline"
+            className="inline-flex items-center gap-1.5 text-[#00E5C3] hover:underline"
           >
             <span>← Return to Projects</span>
           </Link>
@@ -50,7 +50,7 @@ export default async function ProjectPage({
 
         {/* Header Block */}
         <div>
-          <div className="inline-block rounded bg-[#FF5C00]/10 border border-[#FF5C00]/30 px-2.5 py-0.5 text-xs font-mono text-[#FF5C00] mb-3">
+          <div className="inline-block rounded bg-[#00E5C3]/10 border border-[#00E5C3]/30 px-2.5 py-0.5 text-xs font-mono text-[#00E5C3] mb-3">
             STATUS: {project.status}
           </div>
           <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#E8F1EF]">
@@ -66,7 +66,7 @@ export default async function ProjectPage({
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded border border-white/[0.08] bg-[#142122] px-2.5 py-1 text-[#FF5C00]"
+              className="rounded border border-white/[0.08] bg-[#142122] px-2.5 py-1 text-[#00E5C3]"
             >
               #{tag}
             </span>
@@ -78,11 +78,11 @@ export default async function ProjectPage({
           {project.target && (
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="rounded-xl border border-white/[0.08] bg-[#142122] p-5 space-y-1">
-                <span className="font-mono text-[10px] uppercase text-[#FF5C00]">Target Platform</span>
+                <span className="font-mono text-[10px] uppercase text-[#00E5C3]">Target Platform</span>
                 <p className="font-display text-base font-semibold text-[#E8F1EF]">{project.target}</p>
               </div>
               <div className="rounded-xl border border-white/[0.08] bg-[#142122] p-5 space-y-1">
-                <span className="font-mono text-[10px] uppercase text-[#FF5C00]">Assessment Activity</span>
+                <span className="font-mono text-[10px] uppercase text-[#35BDF2]">Assessment Activity</span>
                 <p className="font-display text-base font-semibold text-[#E8F1EF]">{project.activity}</p>
               </div>
             </div>
@@ -90,14 +90,14 @@ export default async function ProjectPage({
 
           {project.methodology && (
             <div className="rounded-xl border border-white/[0.08] bg-[#142122] p-5 space-y-1">
-              <span className="font-mono text-[10px] uppercase text-[#FF5C00]">Testing Methodology</span>
+              <span className="font-mono text-[10px] uppercase text-[#00E5C3]">Testing Methodology</span>
               <p className="text-sm text-[#E8F1EF]">{project.methodology}</p>
             </div>
           )}
 
           {project.longDescription && (
             <div className="rounded-xl border border-white/[0.08] bg-[#142122] p-6 space-y-2">
-              <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#FF5C00]">
+              <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#00E5C3]">
                 Project Scope &amp; Overview
               </h2>
               <p className="text-sm leading-relaxed text-[#91A5A1]">
@@ -108,13 +108,13 @@ export default async function ProjectPage({
 
           {project.objectives && project.objectives.length > 0 && (
             <div className="rounded-xl border border-white/[0.08] bg-[#142122] p-6 space-y-3">
-              <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#FF5C00]">
+              <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#00E5C3]">
                 Core Objectives
               </h2>
               <ul className="space-y-2 text-sm text-[#91A5A1]">
                 {project.objectives.map((obj) => (
                   <li key={obj} className="flex gap-2">
-                    <span className="text-[#FF5C00]">▸</span>
+                    <span className="text-[#00E5C3]">▸</span>
                     <span>{obj}</span>
                   </li>
                 ))}
@@ -124,13 +124,13 @@ export default async function ProjectPage({
 
           {project.approach && project.approach.length > 0 && (
             <div className="rounded-xl border border-white/[0.08] bg-[#142122] p-6 space-y-3">
-              <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#FF5C00]">
+              <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#35BDF2]">
                 Testing Approach &amp; Methodology
               </h2>
               <ul className="space-y-2 text-sm text-[#91A5A1]">
                 {project.approach.map((app) => (
                   <li key={app} className="flex gap-2">
-                    <span className="text-[#FF5C00]">▸</span>
+                    <span className="text-[#35BDF2]">▸</span>
                     <span>{app}</span>
                   </li>
                 ))}
@@ -139,14 +139,14 @@ export default async function ProjectPage({
           )}
 
           {project.findings && project.findings.length > 0 && (
-            <div className="rounded-xl border border-[#FF5C00]/20 bg-[#142122] p-6 space-y-3">
-              <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#FF5C00]">
+            <div className="rounded-xl border border-[#00E5C3]/20 bg-[#142122] p-6 space-y-3">
+              <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#00E5C3]">
                 Key Findings &amp; Outcomes
               </h2>
               <ul className="space-y-2 text-sm text-[#91A5A1]">
                 {project.findings.map((f) => (
                   <li key={f} className="flex gap-2">
-                    <span className="text-[#FF5C00]">✓</span>
+                    <span className="text-[#00E5C3]">✓</span>
                     <span>{f}</span>
                   </li>
                 ))}
@@ -159,7 +159,7 @@ export default async function ProjectPage({
         <div className="pt-8 border-t border-white/[0.08] text-center font-mono text-xs">
           <Link
             href="/#projects"
-            className="inline-block rounded border border-[#FF5C00] bg-[#FF5C00] px-6 py-2.5 font-semibold text-[#0B1112] hover:bg-[#FF8C3D] hover:border-[#FF8C3D]"
+            className="inline-block rounded border border-[#00E5C3] bg-[#00E5C3] px-6 py-2.5 font-semibold text-[#0B1112] hover:bg-[#35BDF2] hover:border-[#35BDF2]"
           >
             ← Back to Projects Showcase
           </Link>

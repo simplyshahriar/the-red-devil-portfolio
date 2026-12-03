@@ -5,7 +5,6 @@ export const display = Space_Grotesk({
   variable: "--font-display",
   display: "swap",
   weight: ["400", "500", "600", "700"],
-  preload: true,
 });
 
 export const sans = Inter({
@@ -13,7 +12,6 @@ export const sans = Inter({
   variable: "--font-sans",
   display: "swap",
   weight: ["300", "400", "500", "600"],
-  preload: true,
 });
 
 export const mono = JetBrains_Mono({
@@ -21,5 +19,4 @@ export const mono = JetBrains_Mono({
   variable: "--font-mono",
   display: "swap",
   weight: ["400", "500", "600"],
-  preload: true,
 });
