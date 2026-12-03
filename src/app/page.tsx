@@ -392,7 +392,7 @@ export default function Home() {
           </div>
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {expertiseAreas.map((area, i) => (
+            {expertiseAreas.map((area) => (
               <div
                 key={area.title}
                 className="relative rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 sm:p-7 transition-all duration-300 hover:border-[var(--accent-primary)]/40 hover:shadow-[var(--card-shadow-hover)]"
