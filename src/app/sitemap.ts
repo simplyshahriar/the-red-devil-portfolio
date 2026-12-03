@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
-import { projects } from "./lib/data";
+import { projects, researchNotes } from "./lib/data";
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://yourdomain.com";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://hasnainshahriar.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -18,5 +18,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...projectRoutes];
+  const researchRoutes: MetadataRoute.Sitemap = researchNotes.map((r) => ({
+    url: `${SITE_URL}/research/${r.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.5,
+  }));
+
+  return [...staticRoutes, ...projectRoutes, ...researchRoutes];
 }

@@ -15,7 +15,7 @@ export default function AppleIcon() {
           justifyContent: "center",
           background: "#0B1112",
           borderRadius: 40,
-          border: "6px solid #00E5C3",
+          border: "6px solid #FF5C00",
           position: "relative",
         }}
       >
@@ -23,7 +23,7 @@ export default function AppleIcon() {
           style={{
             position: "absolute",
             inset: 0,
-            background: "radial-gradient(circle at center, rgba(0, 229, 195, 0.3) 0%, transparent 70%)",
+            background: "radial-gradient(circle at center, rgba(255, 92, 0, 0.3) 0%, transparent 70%)",
           }}
         />
         <div
@@ -31,12 +31,12 @@ export default function AppleIcon() {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            color: "#00E5C3",
+            color: "#FF5C00",
             fontSize: 82,
             fontWeight: 800,
             fontFamily: "monospace",
             letterSpacing: -3,
-            textShadow: "0 0 24px rgba(0, 229, 195, 0.7)",
+            textShadow: "0 0 24px rgba(255, 92, 0, 0.7)",
           }}
         >
           HS

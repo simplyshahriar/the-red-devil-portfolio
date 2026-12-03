@@ -2,6 +2,10 @@ import { NextResponse } from "next/server";
 import { Redis } from "@upstash/redis";
 import { Ratelimit } from "@upstash/ratelimit";
 
+// Honeypot design: silently succeed on _contact_check field presence
+// to avoid teaching bots while still blocking spam.
+// Returns success: true for honeypot hits — this is intentional
+// to not confirm the endpoint exists to attackers (see M-1 finding).
 const redis = new Redis({
   url: process.env.UPSTASH_REDIS_REST_URL!,
   token: process.env.UPSTASH_REDIS_REST_TOKEN!,
@@ -17,16 +21,20 @@ type Body = {
   name?: unknown;
   email?: unknown;
   message?: unknown;
-  website?: unknown;
+  _contact_check?: unknown;
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+function stripCRLF(input: string): string {
+  return input.replace(/[\r\n]/g, "");
+}
+
 export async function POST(req: Request) {
-  // Rate limiting
+  // Rate limiting - use Vercel's forwarded IP via limit() options
   const ip =
     req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "anonymous";
-  const { success: rateLimitOk } = await ratelimit.limit(ip);
+  const { success: rateLimitOk } = await ratelimit.limit(ip, { ip });
   if (!rateLimitOk) {
     return NextResponse.json(
       {
@@ -48,13 +56,13 @@ export async function POST(req: Request) {
     );
   }
 
-  const name = typeof body.name === "string" ? body.name.trim() : "";
-  const email = typeof body.email === "string" ? body.email.trim() : "";
+  const name = typeof body.name === "string" ? stripCRLF(body.name.trim()) : "";
+  const email = typeof body.email === "string" ? stripCRLF(body.email.trim()) : "";
   const message = typeof body.message === "string" ? body.message.trim() : "";
-  const website = typeof body.website === "string" ? body.website.trim() : "";
+  const _contact_check = typeof body._contact_check === "string" ? body._contact_check.trim() : "";
 
   // Honeypot: silently succeed to avoid teaching bots
-  if (website) {
+  if (_contact_check) {
     return NextResponse.json({ success: true, message: "Message received." });
   }
 

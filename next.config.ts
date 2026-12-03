@@ -2,27 +2,24 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
-  experimental: {
-    agentFeedback: true,
-    agentUpgrade: "security",
-  },
+  experimental: {},
   cacheComponents: true,
   partialPrefetching: true,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
 
   // ── Security Headers ───────────────────────────────────────────────────────
   async headers() {
     return [
       {
+        source: "/(.*)\\.(js|css|png|jpg|jpeg|gif|svg|woff2?|ttf|eot|otf|ico)$",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
+      {
         source: "/(.*)",
         headers: [
+          // Prevent clickjacking – legacy header + CSP frame-ancestors covers all browsers
+          { key: "X-Frame-Options", value: "DENY" },
           // Prevent MIME-type sniffing
           { key: "X-Content-Type-Options", value: "nosniff" },
           // Referrer policy – send origin only on same-origin; no referrer cross-origin

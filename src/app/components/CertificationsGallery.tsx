@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 
 export type Certificate = {
@@ -24,7 +24,7 @@ export const certificatesData: Certificate[] = [
     issuer: "Anthropic",
     recipient: "Hasnain Shahriar",
     status: "Completed",
-    image: "/certificates/claude-101.jpg",
+    image: "/images/certifications/claude-101.jpg",
     skills: [
       "Claude AI Fundamentals",
       "Prompt Architecture",
@@ -41,7 +41,7 @@ export const certificatesData: Certificate[] = [
     issuedDate: "October 2026",
     status: "Verified",
     credentialUrl: "https://www.credly.com/users/hasnain-shahriar/badges",
-    image: "/images/certifications/cisco-intro-cybersecurity.png",
+    image: "/images/certifications/cisco-intro-cybersecurity.webp",
     skills: [
       "Cyber Threat Landscape",
       "Network & Endpoint Protection",
@@ -57,7 +57,7 @@ export const certificatesData: Certificate[] = [
     recipient: "Hasnain Shahriar",
     issuedDate: "October 2026",
     status: "Completed",
-    image: "/images/certifications/codered-cloud-computing.png",
+    image: "/images/certifications/codered-cloud-computing.webp",
     skills: [
       "Cloud Architecture",
       "Virtualization & Containerization",
@@ -73,7 +73,7 @@ export const certificatesData: Certificate[] = [
     recipient: "Hasnain Shahriar",
     issuedDate: "October 2026",
     status: "Completed",
-    image: "/images/certifications/codered-dark-web.png",
+    image: "/images/certifications/codered-dark-web.webp",
     skills: [
       "Dark Web Architecture & Tor",
       "Digital Anonymity Protocols",
@@ -92,14 +92,23 @@ export default function CertificationsGallery() {
     issuer: string;
   } | null>(null);
 
+  useEffect(() => {
+    if (!selectedImage) return;
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedImage(null);
+    };
+    document.addEventListener("keydown", handleEscape);
+    return () => document.removeEventListener("keydown", handleEscape);
+  }, [selectedImage]);
+
   return (
-    <section id="certifications" className="py-20 border-b border-[#00E5C3]/15 bg-[#101A1B]">
+    <section id="certifications" className="py-20 border-b border-[#FF5C00]/15 bg-[#101A1B]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-[#00E5C3]">
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-[#FF5C00]">
               {"// Verified Credentials & Learning"}
             </p>
             <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#E8F1EF]">
@@ -109,7 +118,7 @@ export default function CertificationsGallery() {
               Authentic certifications and completed coursework validating cybersecurity foundations, AI tools, and specialized technical disciplines.
             </p>
           </div>
-          <span className="font-mono text-xs text-[#00E5C3] border border-[#00E5C3]/30 bg-[#00E5C3]/10 px-3 py-1.5 rounded-full w-fit">
+          <span className="font-mono text-xs text-[#FF5C00] border border-[#FF5C00]/30 bg-[#FF5C00]/10 px-3 py-1.5 rounded-full w-fit">
             {certificatesData.length} Documented Credentials
           </span>
         </div>
@@ -121,7 +130,7 @@ export default function CertificationsGallery() {
             return (
               <div
                 key={cert.id}
-                className="group flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#142122] p-5 transition-all duration-200 hover:border-[#00E5C3]/50 hover:bg-[#18282A] shadow-lg shadow-black/40"
+                className="group flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#142122] p-5 transition-all duration-200 hover:border-[#FF5C00]/50 hover:bg-[#1E1612] shadow-lg shadow-black/40"
               >
                 <div>
                   {/* Image Preview / Placeholder */}
@@ -148,8 +157,8 @@ export default function CertificationsGallery() {
                           priority={cert.id === "claude-101"}
                         />
                         <div className="absolute inset-0 bg-[#0B1112]/40 opacity-0 transition-opacity duration-200 group-hover/img:opacity-100 flex items-center justify-center">
-                          <span className="rounded-md border border-[#00E5C3] bg-[#0B1112]/90 px-3 py-1.5 font-mono text-[11px] font-semibold text-[#00E5C3] shadow-md">
-                            🔍 View Full Certificate
+                          <span className="rounded-md border border-[#FF5C00] bg-[#0B1112]/90 px-3 py-1.5 font-mono text-[11px] font-semibold text-[#FF5C00] shadow-md">
+                            View Full Certificate
                           </span>
                         </div>
                       </button>
@@ -167,7 +176,7 @@ export default function CertificationsGallery() {
 
                   {/* Badges Bar */}
                   <div className="mt-4 flex items-center justify-between font-mono text-[10px]">
-                    <span className="rounded bg-[#00E5C3]/10 border border-[#00E5C3]/30 px-2 py-0.5 text-[#00E5C3] uppercase">
+                    <span className="rounded bg-[#FF5C00]/10 border border-[#FF5C00]/30 px-2 py-0.5 text-[#FF5C00] uppercase">
                       {cert.status}
                     </span>
                     <span className="text-[#91A5A1] uppercase">
@@ -176,7 +185,7 @@ export default function CertificationsGallery() {
                   </div>
 
                   {/* Title & Metadata */}
-                  <h3 className="mt-3 font-display text-lg font-bold text-[#E8F1EF] group-hover:text-[#00E5C3] transition-colors">
+                  <h3 className="mt-3 font-display text-lg font-bold text-[#E8F1EF] group-hover:text-[#FF5C00] transition-colors">
                     {cert.title}
                   </h3>
                   
@@ -201,7 +210,7 @@ export default function CertificationsGallery() {
                   </div>
 
                   {cert.note && (
-                    <p className="mt-3 text-[11px] italic text-[#91A5A1] border-l-2 border-[#00E5C3]/40 pl-2">
+                    <p className="mt-3 text-[11px] italic text-[#91A5A1] border-l-2 border-[#FF5C00]/40 pl-2">
                       {cert.note}
                     </p>
                   )}
@@ -220,7 +229,7 @@ export default function CertificationsGallery() {
                           issuer: cert.issuer,
                         })
                       }
-                      className="inline-flex items-center gap-1.5 text-[#00E5C3] hover:underline"
+                      className="inline-flex items-center gap-1.5 text-[#FF5C00] hover:underline"
                     >
                       <span>View Certificate</span>
                       <span>↗</span>
@@ -234,7 +243,7 @@ export default function CertificationsGallery() {
                       href={cert.credentialUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#35BDF2] hover:underline text-[11px]"
+                      className="text-[#FF5C00] hover:underline text-[11px]"
                     >
                       Verify Credential ↗
                     </a>
@@ -256,7 +265,7 @@ export default function CertificationsGallery() {
           onClick={() => setSelectedImage(null)}
         >
           <div
-            className="relative max-h-[92vh] max-w-4xl w-full rounded-2xl border border-[#00E5C3]/40 bg-[#101A1B] p-4 sm:p-6 shadow-2xl"
+            className="relative max-h-[92vh] max-w-4xl w-full rounded-2xl border border-[#FF5C00]/40 bg-[#101A1B] p-4 sm:p-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Top Bar */}
@@ -265,7 +274,7 @@ export default function CertificationsGallery() {
                 <h4 className="font-display text-lg font-bold text-[#E8F1EF]">
                   {selectedImage.title}
                 </h4>
-                <p className="font-mono text-xs text-[#00E5C3]">
+                <p className="font-mono text-xs text-[#FF5C00]">
                   Issued by {selectedImage.issuer} · Hasnain Shahriar
                 </p>
               </div>
@@ -273,7 +282,7 @@ export default function CertificationsGallery() {
                 type="button"
                 onClick={() => setSelectedImage(null)}
                 aria-label="Close certificate lightbox"
-                className="rounded-lg border border-white/[0.15] bg-[#142122] px-3 py-1.5 font-mono text-xs text-[#E8F1EF] transition-colors hover:border-[#00E5C3] hover:text-[#00E5C3]"
+                className="rounded-lg border border-white/[0.15] bg-[#142122] px-3 py-1.5 font-mono text-xs text-[#E8F1EF] transition-colors hover:border-[#FF5C00] hover:text-[#FF5C00]"
               >
                 ✕ Close
               </button>
@@ -298,7 +307,7 @@ export default function CertificationsGallery() {
                 href={selectedImage.src}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#00E5C3] hover:underline"
+                className="text-[#FF5C00] hover:underline"
               >
                 Open Original in New Tab ↗
               </a>

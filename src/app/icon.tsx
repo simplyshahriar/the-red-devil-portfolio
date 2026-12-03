@@ -15,16 +15,16 @@ export default function Icon() {
           justifyContent: "center",
           background: "#0B1112",
           borderRadius: 14,
-          border: "2px solid #00E5C3",
+          border: "2px solid #FF5C00",
           position: "relative",
         }}
       >
-        {/* Subtle cyan glow inside */}
+        {/* Subtle orange glow inside */}
         <div
           style={{
             position: "absolute",
             inset: 0,
-            background: "radial-gradient(circle at center, rgba(0, 229, 195, 0.25) 0%, transparent 70%)",
+            background: "radial-gradient(circle at center, rgba(255, 92, 0, 0.25) 0%, transparent 70%)",
           }}
         />
         <div
@@ -32,12 +32,12 @@ export default function Icon() {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            color: "#00E5C3",
+            color: "#FF5C00",
             fontSize: 28,
             fontWeight: 800,
             fontFamily: "monospace",
             letterSpacing: -1,
-            textShadow: "0 0 10px rgba(0, 229, 195, 0.6)",
+            textShadow: "0 0 10px rgba(255, 92, 0, 0.6)",
           }}
         >
           HS
