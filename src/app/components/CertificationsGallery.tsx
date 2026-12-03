@@ -93,23 +93,23 @@ export default function CertificationsGallery() {
   } | null>(null);
 
   return (
-    <section id="certifications" className="py-20 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
+    <section id="certifications" className="py-20 border-b border-[#00E5C3]/15 bg-[#101A1B]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
+        
         {/* Section Header */}
         <div className="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-[var(--accent-primary)]">
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-[#00E5C3]">
               {"// Verified Credentials & Learning"}
             </p>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-main)]">
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#E8F1EF]">
               Certifications &amp; Achievements
             </h2>
-            <p className="mt-2 text-sm text-[var(--text-muted)] max-w-2xl">
+            <p className="mt-2 text-sm text-[#91A5A1] max-w-2xl">
               Authentic certifications and completed coursework validating cybersecurity foundations, AI tools, and specialized technical disciplines.
             </p>
           </div>
-          <span className="font-mono text-xs text-[var(--accent-primary)] border border-[var(--accent-primary)]/30 bg-[var(--accent-primary)]/10 px-3 py-1.5 rounded-full w-fit">
+          <span className="font-mono text-xs text-[#00E5C3] border border-[#00E5C3]/30 bg-[#00E5C3]/10 px-3 py-1.5 rounded-full w-fit">
             {certificatesData.length} Documented Credentials
           </span>
         </div>
@@ -121,11 +121,11 @@ export default function CertificationsGallery() {
             return (
               <div
                 key={cert.id}
-                className="group flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 transition-all duration-200 hover:border-[var(--accent-primary)]/50 hover:shadow-[var(--card-shadow-hover)]"
+                className="group flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#142122] p-5 transition-all duration-200 hover:border-[#00E5C3]/50 hover:bg-[#18282A] shadow-lg shadow-black/40"
               >
                 <div>
                   {/* Image Preview / Placeholder */}
-                  <div className="relative aspect-[16/11] w-full overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-main)]">
+                  <div className="relative aspect-[16/11] w-full overflow-hidden rounded-lg border border-white/[0.08] bg-[#0B1112]">
                     {hasImage ? (
                       <button
                         type="button"
@@ -147,18 +147,18 @@ export default function CertificationsGallery() {
                           className="object-cover transition-transform duration-300 group-hover/img:scale-105"
                           priority={cert.id === "claude-101"}
                         />
-                        <div className="absolute inset-0 bg-[var(--bg-main)]/40 opacity-0 transition-opacity duration-200 group-hover/img:opacity-100 flex items-center justify-center">
-                          <span className="rounded-md border border-[var(--accent-primary)] bg-[var(--bg-main)]/90 px-3 py-1.5 font-mono text-[11px] font-semibold text-[var(--accent-primary)] shadow-md">
+                        <div className="absolute inset-0 bg-[#0B1112]/40 opacity-0 transition-opacity duration-200 group-hover/img:opacity-100 flex items-center justify-center">
+                          <span className="rounded-md border border-[#00E5C3] bg-[#0B1112]/90 px-3 py-1.5 font-mono text-[11px] font-semibold text-[#00E5C3] shadow-md">
                             🔍 View Full Certificate
                           </span>
                         </div>
                       </button>
                     ) : (
                       <div className="flex h-full flex-col items-center justify-center p-4 text-center">
-                        <span className="font-mono text-2xl text-[var(--text-muted)]/40 mb-2">📜</span>
-                        <p className="font-mono text-xs font-semibold text-[var(--text-main)]">{cert.title}</p>
-                        <p className="mt-1 font-mono text-[10px] text-[var(--text-muted)]">{cert.issuer}</p>
-                        <span className="mt-2 rounded bg-[var(--bg-secondary)] px-2 py-0.5 font-mono text-[9px] text-[var(--text-muted)]">
+                        <span className="font-mono text-2xl text-[#91A5A1]/40 mb-2">📜</span>
+                        <p className="font-mono text-xs font-semibold text-[#E8F1EF]">{cert.title}</p>
+                        <p className="mt-1 font-mono text-[10px] text-[#91A5A1]">{cert.issuer}</p>
+                        <span className="mt-2 rounded bg-white/[0.05] px-2 py-0.5 font-mono text-[9px] text-[#91A5A1]">
                           Credential On Record
                         </span>
                       </div>
@@ -167,24 +167,24 @@ export default function CertificationsGallery() {
 
                   {/* Badges Bar */}
                   <div className="mt-4 flex items-center justify-between font-mono text-[10px]">
-                    <span className="rounded bg-[var(--accent-primary)]/10 border border-[var(--accent-primary)]/30 px-2 py-0.5 text-[var(--accent-primary)] uppercase">
+                    <span className="rounded bg-[#00E5C3]/10 border border-[#00E5C3]/30 px-2 py-0.5 text-[#00E5C3] uppercase">
                       {cert.status}
                     </span>
-                    <span className="text-[var(--text-muted)] uppercase">
+                    <span className="text-[#91A5A1] uppercase">
                       {cert.type === "certification" ? "Certification" : "Course"}
                     </span>
                   </div>
 
                   {/* Title & Metadata */}
-                  <h3 className="mt-3 font-display text-lg font-bold text-[var(--text-main)] group-hover:text-[var(--accent-primary)] transition-colors">
+                  <h3 className="mt-3 font-display text-lg font-bold text-[#E8F1EF] group-hover:text-[#00E5C3] transition-colors">
                     {cert.title}
                   </h3>
-
-                  <div className="mt-1 space-y-0.5 font-mono text-[11px] text-[var(--text-muted)]">
-                    <p><span className="text-[var(--text-main)]">Issuer:</span> {cert.issuer}</p>
-                    <p><span className="text-[var(--text-main)]">Recipient:</span> {cert.recipient}</p>
+                  
+                  <div className="mt-1 space-y-0.5 font-mono text-[11px] text-[#91A5A1]">
+                    <p><span className="text-[#E8F1EF]">Issuer:</span> {cert.issuer}</p>
+                    <p><span className="text-[#E8F1EF]">Recipient:</span> {cert.recipient}</p>
                     {cert.issuedDate && (
-                      <p><span className="text-[var(--text-main)]">Issued:</span> {cert.issuedDate}</p>
+                      <p><span className="text-[#E8F1EF]">Issued:</span> {cert.issuedDate}</p>
                     )}
                   </div>
 
@@ -193,7 +193,7 @@ export default function CertificationsGallery() {
                     {cert.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="rounded border border-[var(--border-subtle)] bg-[var(--bg-main)] px-2 py-0.5 text-[var(--text-muted)]"
+                        className="rounded border border-white/[0.06] bg-[#0B1112] px-2 py-0.5 text-[#91A5A1]"
                       >
                         {skill}
                       </span>
@@ -201,14 +201,14 @@ export default function CertificationsGallery() {
                   </div>
 
                   {cert.note && (
-                    <p className="mt-3 text-[11px] italic text-[var(--text-muted)] border-l-2 border-[var(--accent-primary)]/40 pl-2">
+                    <p className="mt-3 text-[11px] italic text-[#91A5A1] border-l-2 border-[#00E5C3]/40 pl-2">
                       {cert.note}
                     </p>
                   )}
                 </div>
 
                 {/* Card Footer Actions */}
-                <div className="mt-5 border-t border-[var(--border-subtle)] pt-3.5 flex items-center justify-between font-mono text-xs">
+                <div className="mt-5 border-t border-white/[0.06] pt-3.5 flex items-center justify-between font-mono text-xs">
                   {hasImage ? (
                     <button
                       type="button"
@@ -220,13 +220,13 @@ export default function CertificationsGallery() {
                           issuer: cert.issuer,
                         })
                       }
-                      className="inline-flex items-center gap-1.5 text-[var(--accent-primary)] hover:underline"
+                      className="inline-flex items-center gap-1.5 text-[#00E5C3] hover:underline"
                     >
                       <span>View Certificate</span>
                       <span>↗</span>
                     </button>
                   ) : (
-                    <span className="text-[11px] text-[var(--text-muted)]">Verified Completion</span>
+                    <span className="text-[11px] text-[#91A5A1]">Verified Completion</span>
                   )}
 
                   {cert.credentialUrl && (
@@ -234,7 +234,7 @@ export default function CertificationsGallery() {
                       href={cert.credentialUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[var(--accent-secondary)] hover:underline text-[11px]"
+                      className="text-[#35BDF2] hover:underline text-[11px]"
                     >
                       Verify Credential ↗
                     </a>
@@ -252,20 +252,20 @@ export default function CertificationsGallery() {
           role="dialog"
           aria-modal="true"
           aria-label={selectedImage.title}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--bg-main)]/85 p-4 backdrop-blur-sm animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm animate-in fade-in duration-200"
           onClick={() => setSelectedImage(null)}
         >
           <div
-            className="relative max-h-[92vh] max-w-4xl w-full rounded-2xl border border-[var(--accent-primary)]/40 bg-[var(--bg-card)] p-4 sm:p-6 shadow-[var(--card-shadow-hover)]"
+            className="relative max-h-[92vh] max-w-4xl w-full rounded-2xl border border-[#00E5C3]/40 bg-[#101A1B] p-4 sm:p-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Top Bar */}
-            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3 mb-4">
+            <div className="flex items-center justify-between border-b border-white/[0.1] pb-3 mb-4">
               <div>
-                <h4 className="font-display text-lg font-bold text-[var(--text-main)]">
+                <h4 className="font-display text-lg font-bold text-[#E8F1EF]">
                   {selectedImage.title}
                 </h4>
-                <p className="font-mono text-xs text-[var(--accent-primary)]">
+                <p className="font-mono text-xs text-[#00E5C3]">
                   Issued by {selectedImage.issuer} · Hasnain Shahriar
                 </p>
               </div>
@@ -273,14 +273,14 @@ export default function CertificationsGallery() {
                 type="button"
                 onClick={() => setSelectedImage(null)}
                 aria-label="Close certificate lightbox"
-                className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3 py-1.5 font-mono text-xs text-[var(--text-main)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+                className="rounded-lg border border-white/[0.15] bg-[#142122] px-3 py-1.5 font-mono text-xs text-[#E8F1EF] transition-colors hover:border-[#00E5C3] hover:text-[#00E5C3]"
               >
                 ✕ Close
               </button>
             </div>
 
             {/* Lightbox Image Preview */}
-            <div className="relative aspect-[16/11] max-h-[72vh] w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-main)]">
+            <div className="relative aspect-[16/11] max-h-[72vh] w-full overflow-hidden rounded-xl border border-white/[0.1] bg-[#0B1112]">
               <Image
                 src={selectedImage.src}
                 alt={selectedImage.alt}
@@ -292,13 +292,13 @@ export default function CertificationsGallery() {
             </div>
 
             {/* Direct Link in Lightbox */}
-            <div className="mt-3 flex items-center justify-between font-mono text-[11px] text-[var(--text-muted)]">
+            <div className="mt-3 flex items-center justify-between font-mono text-[11px] text-[#91A5A1]">
               <span>Asset path: {selectedImage.src}</span>
               <a
                 href={selectedImage.src}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[var(--accent-primary)] hover:underline"
+                className="text-[#00E5C3] hover:underline"
               >
                 Open Original in New Tab ↗
               </a>
