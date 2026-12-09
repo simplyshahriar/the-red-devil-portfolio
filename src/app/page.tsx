@@ -373,7 +373,7 @@ export default function Home() {
               {[
                 { value: "6", label: "Expertise Areas", index: "01" },
                 { value: "5+", label: "Real Projects", index: "02" },
-                { value: "4", label: "Certifications", index: "03" },
+                { value: "7", label: "Certifications", index: "03" },
                 { value: "3", label: "Research Notes", index: "04" },
               ].map((stat, i) => (
                 <motion.div
