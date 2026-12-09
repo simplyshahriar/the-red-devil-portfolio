@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 
 export type Certificate = {
@@ -9,15 +9,83 @@ export type Certificate = {
   issuer: string;
   recipient: string;
   issuedDate?: string;
+  certificateId?: string;
   status: "Completed" | "In Progress" | "Verified";
   credentialUrl?: string;
   image?: string; // Path if available
   skills: string[];
   type: "certification" | "course";
   note?: string;
+  isPlaceholder?: boolean;
 };
 
 export const certificatesData: Certificate[] = [
+  {
+    id: "centri-intro-osint",
+    title: "Introduction to OSINT",
+    issuer: "CENTRI",
+    recipient: "HASNAIN SHAHRIAR",
+    issuedDate: "November 26, 2026",
+    certificateId: "979363057",
+    status: "Completed",
+    image: "/images/certifications/centri-intro-osint.jpg",
+    skills: [
+      "OSINT Data & Tools",
+      "Reconnaissance Techniques",
+      "Threat Intelligence",
+      "Defensive & Offensive OSINT",
+    ],
+    type: "course",
+  },
+  {
+    id: "centri-intro-digital-forensics",
+    title: "Introduction to Digital Forensics",
+    issuer: "CENTRI",
+    recipient: "HASNAIN SHAHRIAR",
+    issuedDate: "December 8, 2026",
+    certificateId: "206452882",
+    status: "Completed",
+    image: "/images/certifications/centri-intro-digital-forensics.jpg",
+    skills: [
+      "Linux File Structure",
+      "CLI Investigation",
+      "Zip Cracking & Steganography",
+      "Disk Image Forensics",
+    ],
+    type: "course",
+  },
+  {
+    id: "centri-intro-penetration-testing",
+    title: "Introduction to Penetration Testing",
+    issuer: "CENTRI",
+    recipient: "HASNAIN SHAHRIAR",
+    issuedDate: "December 8, 2026",
+    certificateId: "684978868",
+    status: "Completed",
+    image: "/images/certifications/centri-intro-penetration-testing.jpg",
+    skills: [
+      "Ethical Hacking",
+      "Penetration Testing Goals",
+      "Assessment Scopes",
+      "Security Testing",
+    ],
+    type: "course",
+  },
+  {
+    id: "centri-future-certificate",
+    title: "Upcoming Cybersecurity Certification",
+    issuer: "CENTRI",
+    recipient: "HASNAIN SHAHRIAR",
+    status: "In Progress",
+    skills: [
+      "Advanced Security",
+      "Hands-on Labs",
+      "Threat Analysis",
+    ],
+    type: "certification",
+    isPlaceholder: true,
+    note: "Reserved for upcoming CENTRI cybersecurity credential.",
+  },
   {
     id: "claude-101",
     title: "Claude 101",
@@ -90,7 +158,33 @@ export default function CertificationsGallery() {
     alt: string;
     title: string;
     issuer: string;
+    recipient: string;
+    certificateId?: string;
   } | null>(null);
+  const [zoomLevel, setZoomLevel] = useState<number>(1);
+
+  useEffect(() => {
+    if (!selectedImage) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSelectedImage(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedImage]);
+
+  const openModal = (cert: Certificate) => {
+    setZoomLevel(1);
+    setSelectedImage({
+      src: cert.image!,
+      alt: `${cert.title} Certificate awarded to ${cert.recipient} by ${cert.issuer}`,
+      title: cert.title,
+      issuer: cert.issuer,
+      recipient: cert.recipient,
+      certificateId: cert.certificateId,
+    });
+  };
 
   return (
     <section id="certifications" className="py-20 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
@@ -129,14 +223,7 @@ export default function CertificationsGallery() {
                     {hasImage ? (
                       <button
                         type="button"
-                        onClick={() =>
-                          setSelectedImage({
-                            src: cert.image!,
-                            alt: `${cert.title} Certificate awarded to ${cert.recipient} by ${cert.issuer}`,
-                            title: cert.title,
-                            issuer: cert.issuer,
-                          })
-                        }
+                        onClick={() => openModal(cert)}
                         className="group/img relative h-full w-full cursor-zoom-in text-left focus:outline-none"
                       >
                         <Image
@@ -145,7 +232,7 @@ export default function CertificationsGallery() {
                           fill
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                           className="object-cover transition-transform duration-300 group-hover/img:scale-105"
-                          priority={cert.id === "claude-101"}
+                          priority={cert.id === "centri-intro-osint"}
                         />
                         <div className="absolute inset-0 bg-[var(--bg-main)]/40 opacity-0 transition-opacity duration-200 group-hover/img:opacity-100 flex items-center justify-center">
                           <span className="rounded-md border border-[var(--accent-primary)] bg-[var(--bg-main)]/90 px-3 py-1.5 font-mono text-[11px] font-semibold text-[var(--accent-primary)] shadow-md">
@@ -186,6 +273,9 @@ export default function CertificationsGallery() {
                     {cert.issuedDate && (
                       <p><span className="text-[var(--text-main)]">Issued:</span> {cert.issuedDate}</p>
                     )}
+                    {cert.certificateId && (
+                      <p><span className="text-[var(--text-main)]">Certificate ID:</span> {cert.certificateId}</p>
+                    )}
                   </div>
 
                   {/* Skills Tag Cloud */}
@@ -212,21 +302,16 @@ export default function CertificationsGallery() {
                   {hasImage ? (
                     <button
                       type="button"
-                      onClick={() =>
-                        setSelectedImage({
-                          src: cert.image!,
-                          alt: `${cert.title} Certificate awarded to ${cert.recipient} by ${cert.issuer}`,
-                          title: cert.title,
-                          issuer: cert.issuer,
-                        })
-                      }
+                      onClick={() => openModal(cert)}
                       className="inline-flex items-center gap-1.5 text-[var(--accent-primary)] hover:underline"
                     >
                       <span>View Certificate</span>
                       <span>↗</span>
                     </button>
                   ) : (
-                    <span className="text-[11px] text-[var(--text-muted)]">Verified Completion</span>
+                    <span className="text-[11px] text-[var(--text-muted)]">
+                      {cert.isPlaceholder ? "Coming Soon" : "Verified Completion"}
+                    </span>
                   )}
 
                   {cert.credentialUrl && (
@@ -266,29 +351,56 @@ export default function CertificationsGallery() {
                   {selectedImage.title}
                 </h4>
                 <p className="font-mono text-xs text-[var(--accent-primary)]">
-                  Issued by {selectedImage.issuer} · Hasnain Shahriar
+                  Issued by {selectedImage.issuer} · {selectedImage.recipient}
+                  {selectedImage.certificateId ? ` · ID: ${selectedImage.certificateId}` : ""}
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => setSelectedImage(null)}
-                aria-label="Close certificate lightbox"
-                className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3 py-1.5 font-mono text-xs text-[var(--text-main)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
-              >
-                ✕ Close
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setZoomLevel((z) => Math.max(1, Number((z - 0.25).toFixed(2))))}
+                  aria-label="Zoom out"
+                  className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-2.5 py-1.5 font-mono text-xs text-[var(--text-main)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+                >
+                  −
+                </button>
+                <span className="font-mono text-xs text-[var(--text-muted)] min-w-[3.2rem] text-center">
+                  {Math.round(zoomLevel * 100)}%
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setZoomLevel((z) => Math.min(2.5, Number((z + 0.25).toFixed(2))))}
+                  aria-label="Zoom in"
+                  className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-2.5 py-1.5 font-mono text-xs text-[var(--text-main)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+                >
+                  +
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedImage(null)}
+                  aria-label="Close certificate lightbox"
+                  className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3 py-1.5 font-mono text-xs text-[var(--text-main)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+                >
+                  ✕ Close
+                </button>
+              </div>
             </div>
 
             {/* Lightbox Image Preview */}
-            <div className="relative aspect-[16/11] max-h-[72vh] w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-main)]">
-              <Image
-                src={selectedImage.src}
-                alt={selectedImage.alt}
-                fill
-                sizes="(max-width: 1200px) 100vw, 1200px"
-                className="object-contain"
-                priority
-              />
+            <div className="relative aspect-[16/11] max-h-[72vh] w-full overflow-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-main)]">
+              <div
+                className="relative h-full w-full transition-transform duration-200 origin-center"
+                style={{ transform: `scale(${zoomLevel})` }}
+              >
+                <Image
+                  src={selectedImage.src}
+                  alt={selectedImage.alt}
+                  fill
+                  sizes="(max-width: 1200px) 100vw, 1200px"
+                  className="object-contain"
+                  priority
+                />
+              </div>
             </div>
 
             {/* Direct Link in Lightbox */}
