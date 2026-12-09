@@ -15,8 +15,6 @@ export type Certificate = {
   image?: string; // Path if available
   skills: string[];
   type: "certification" | "course";
-  note?: string;
-  isPlaceholder?: boolean;
 };
 
 export const certificatesData: Certificate[] = [
@@ -70,21 +68,6 @@ export const certificatesData: Certificate[] = [
       "Security Testing",
     ],
     type: "course",
-  },
-  {
-    id: "centri-future-certificate",
-    title: "Upcoming Cybersecurity Certification",
-    issuer: "CENTRI",
-    recipient: "HASNAIN SHAHRIAR",
-    status: "In Progress",
-    skills: [
-      "Advanced Security",
-      "Hands-on Labs",
-      "Threat Analysis",
-    ],
-    type: "certification",
-    isPlaceholder: true,
-    note: "Reserved for upcoming CENTRI cybersecurity credential.",
   },
   {
     id: "claude-101",
@@ -289,12 +272,6 @@ export default function CertificationsGallery() {
                       </span>
                     ))}
                   </div>
-
-                  {cert.note && (
-                    <p className="mt-3 text-[11px] italic text-[var(--text-muted)] border-l-2 border-[var(--accent-primary)]/40 pl-2">
-                      {cert.note}
-                    </p>
-                  )}
                 </div>
 
                 {/* Card Footer Actions */}
@@ -310,7 +287,7 @@ export default function CertificationsGallery() {
                     </button>
                   ) : (
                     <span className="text-[11px] text-[var(--text-muted)]">
-                      {cert.isPlaceholder ? "Coming Soon" : "Verified Completion"}
+                      Verified Completion
                     </span>
                   )}
 

@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import { motion, useReducedMotion } from "motion/react";
 import { projects } from "./lib/data";
 import CertificationsGallery from "./components/CertificationsGallery";
 
@@ -43,6 +44,7 @@ const ICON_MAP = {
 };
 
 export default function Home() {
+  const reduceMotion = useReducedMotion();
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -335,40 +337,66 @@ export default function Home() {
       </section>
 
       {/* ================= 2. ABOUT ================= */}
-      <section id="about" className="py-20 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
+      <section id="about" className="py-20 sm:py-24 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-[var(--accent-primary)]">
-              {"// Background & Ethical Foundation"}
-            </p>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-main)]">
-              About Me
-            </h2>
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-12 items-start">
+            {/* Editorial Bio */}
+            <motion.div
+              initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.28, ease: "easeOut" }}
+              className="lg:col-span-7 max-w-2xl"
+            >
+              <p className="font-mono text-xs uppercase tracking-[0.25em] text-[var(--accent-primary)]">
+                {"// Background & Ethical Foundation"}
+              </p>
+              <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-main)]">
+                About Me
+              </h2>
 
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-[var(--text-muted)]">
-              <p>
-                I am <span className="text-[var(--text-main)] font-medium">Hasnain Shahriar</span>, a cybersecurity researcher, penetration tester, and reverse engineer with a focus on web application security, digital forensics, and AI-assisted security workflows.
-              </p>
-              <p>
-                My hands-on journey encompasses practical web application security assessments, vulnerability research, binary analysis, malware investigation, and ethical system security testing inside controlled virtual lab environments.
-              </p>
-              <p>
-                I prioritize transparency, continuous practical learning, and strict adherence to ethical standards. When performing vulnerability assessments — such as my security research on the GoEdu platform — I maintain rigorous documentation, preserve technical evidence, and practice responsible communication with relevant stakeholders.
-              </p>
-            </div>
+              <div className="mt-6 space-y-5 text-base sm:text-[17px] leading-[1.75] text-[var(--text-muted)]">
+                <p>
+                  I am <span className="text-[var(--text-main)] font-medium">Hasnain Shahriar</span>, a cybersecurity researcher, penetration tester, and reverse engineer with a focus on web application security, digital forensics, and AI-assisted security workflows.
+                </p>
+                <p>
+                  My hands-on journey encompasses practical web application security assessments, vulnerability research, binary analysis, malware investigation, and ethical system security testing inside controlled virtual lab environments.
+                </p>
+                <p>
+                  I prioritize transparency, continuous practical learning, and strict adherence to ethical standards. When performing vulnerability assessments — such as my security research on the GoEdu platform — I maintain rigorous documentation, preserve technical evidence, and practice responsible communication with relevant stakeholders.
+                </p>
+              </div>
+            </motion.div>
 
             {/* Stats Grid */}
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="lg:col-span-5 lg:pt-8 grid grid-cols-2 gap-4 sm:gap-5">
               {[
-                { value: "6", label: "Expertise Areas" },
-                { value: "5+", label: "Real Projects" },
-                { value: "4", label: "Certifications" },
-                { value: "3", label: "Research Notes" },
-              ].map((stat) => (
-                <div key={stat.label} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 text-center">
-                  <div className="font-display text-3xl sm:text-4xl font-bold text-[var(--accent-primary)]">{stat.value}</div>
-                  <div className="mt-1 font-mono text-xs text-[var(--text-muted)] uppercase">{stat.label}</div>
-                </div>
+                { value: "6", label: "Expertise Areas", index: "01" },
+                { value: "5+", label: "Real Projects", index: "02" },
+                { value: "4", label: "Certifications", index: "03" },
+                { value: "3", label: "Research Notes", index: "04" },
+              ].map((stat, i) => (
+                <motion.div
+                  key={stat.label}
+                  initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.28, delay: reduceMotion ? 0 : i * 0.05, ease: "easeOut" }}
+                  className="group rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 sm:p-6 shadow-[var(--card-shadow)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-hover)] hover:shadow-[var(--card-shadow-hover)]"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[10px] tracking-widest text-[var(--text-subtle)]">
+                      {stat.index}
+                    </span>
+                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-primary)]/40 transition-colors duration-200 group-hover:bg-[var(--accent-primary)]" />
+                  </div>
+                  <div className="mt-3 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--accent-primary)]">
+                    {stat.value}
+                  </div>
+                  <div className="mt-1.5 font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+                    {stat.label}
+                  </div>
+                </motion.div>
               ))}
             </div>
           </div>
@@ -712,33 +740,53 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="relative max-w-3xl mx-auto">
-            {/* Timeline line */}
-            <div className="absolute left-1/2 top-0 bottom-0 w-0.5 bg-[var(--border-subtle)] -translate-x-1/2 hidden lg:block" />
+          <div className="relative mx-auto max-w-3xl">
+            {/* Vertical connecting line */}
+            <div
+              aria-hidden="true"
+              className="absolute left-[23px] sm:left-[27px] top-4 bottom-4 w-px bg-[var(--border-subtle)]"
+            />
 
-            <div className="space-y-10 relative">
-              {journeyMilestones.map((milestone, i) => (
-                <div
-                  key={milestone.year}
-                  className="relative flex flex-col lg:flex-row items-center gap-6"
-                >
-                  {/* Timeline dot */}
-                  <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full border-4 border-[var(--bg-secondary)] bg-[var(--accent-primary)] shrink-0 lg:h-16 lg:w-16">
-                    <span className="font-display text-lg lg:text-xl font-bold text-[var(--bg-main)]">{milestone.year}</span>
-                    {/* Pulse ring */}
-                    <span className="absolute inset-0 rounded-full border-2 border-[var(--accent-primary)] animate-ping opacity-50" />
-                  </div>
+            <div className="space-y-6 sm:space-y-8 relative">
+              {journeyMilestones.map((milestone, i) => {
+                const isCurrent = milestone.year === "2026+";
+                return (
+                  <motion.div
+                    key={milestone.year}
+                    initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.28, delay: reduceMotion ? 0 : i * 0.05, ease: "easeOut" }}
+                    className="group relative flex items-start gap-4 sm:gap-6"
+                  >
+                    {/* Year Indicator */}
+                    <div
+                      className={`relative z-10 flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-xl border font-mono text-xs sm:text-sm font-bold shadow-[var(--card-shadow)] transition-all duration-200 ${
+                        isCurrent
+                          ? "border-[var(--accent-primary)]/50 bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] group-hover:bg-[var(--accent-primary)] group-hover:text-[var(--bg-main)]"
+                          : "border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--accent-primary)] group-hover:border-[var(--accent-primary)] group-hover:bg-[var(--accent-primary)] group-hover:text-[var(--bg-main)]"
+                      }`}
+                    >
+                      <span>{milestone.year}</span>
+                    </div>
 
-                  {/* Card */}
-                  <div className="w-full lg:w-1/2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 space-y-2">
-                    <h3 className="font-display text-lg font-bold text-[var(--text-main)]">{milestone.title}</h3>
-                    <p className="text-sm text-[var(--text-muted)]">{milestone.description}</p>
-                  </div>
-
-                  {/* Spacer for alternating layout */}
-                  {i % 2 === 1 && <div className="lg:w-1/2" />}
-                </div>
-              ))}
+                    {/* Content Card */}
+                    <div className="flex-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 sm:p-6 shadow-[var(--card-shadow)] transition-all duration-200 group-hover:border-[var(--border-hover)] group-hover:shadow-[var(--card-shadow-hover)]">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h3 className="font-display text-lg sm:text-xl font-bold text-[var(--text-main)] transition-colors duration-200 group-hover:text-[var(--accent-primary)]">
+                          {milestone.title}
+                        </h3>
+                        <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+                          {isCurrent ? "Active" : `Phase 0${i + 1}`}
+                        </span>
+                      </div>
+                      <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-muted)]">
+                        {milestone.description}
+                      </p>
+                    </div>
+                  </motion.div>
+                );
+              })}
             </div>
           </div>
         </div>
