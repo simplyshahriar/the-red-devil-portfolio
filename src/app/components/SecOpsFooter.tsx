@@ -1,12 +1,12 @@
 export default function SecOpsFooter() {
   return (
-    <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-12 text-[var(--text-muted)]">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-16 sm:py-20 text-[var(--text-muted)]">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-8 md:grid-cols-4 sm:grid-cols-2">
 
           {/* Identity */}
           <div className="space-y-3">
-            <p className="font-display text-base font-bold text-[var(--text-main)]">
+            <p className="font-display text-lg font-bold text-[var(--text-main)]">
               Hasnain Shahriar
             </p>
             <p className="text-xs leading-relaxed text-[var(--text-muted)]">

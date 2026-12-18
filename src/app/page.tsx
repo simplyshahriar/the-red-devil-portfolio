@@ -158,7 +158,7 @@ export default function Home() {
     },
     {
       title: "Development & Scripting",
-      color: "#6366F1",
+      color: "var(--text-muted)",
       skills: [
         "Python (Security Tooling)",
         "JavaScript / TypeScript",
@@ -172,7 +172,7 @@ export default function Home() {
     },
     {
       title: "Tools & Platforms",
-      color: "#F59E0B",
+      color: "var(--accent-secondary)",
       skills: [
         "Kali Linux / Parrot OS",
         "Docker & Kubernetes",
@@ -215,14 +215,14 @@ export default function Home() {
       {/* ================= 1. HERO ================= */}
       <section
         id="hero"
-        className="relative pt-32 pb-20 sm:pt-40 sm:pb-28 border-b border-[var(--border-subtle)] overflow-hidden"
+        className="relative pt-36 pb-24 sm:pt-48 sm:pb-36 border-b border-[var(--border-subtle)] overflow-hidden"
       >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2 h-[450px] w-[550px] rounded-full bg-[var(--accent-primary)]/[0.06] blur-[150px]"
         />
 
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 items-center">
 
             {/* Left Content */}
@@ -233,10 +233,10 @@ export default function Home() {
               </div>
 
               <div>
-                <h1 className="font-display text-4xl sm:text-6xl font-bold tracking-tight text-[var(--text-main)]">
+                <h1 className="font-display text-5xl sm:text-7xl font-bold tracking-tight leading-[1.05] text-[var(--text-main)]">
                   Hasnain Shahriar
                 </h1>
-                <p className="mt-3 font-display text-lg sm:text-2xl font-semibold text-[var(--accent-primary)]">
+                <p className="mt-5 font-display text-xl sm:text-2xl font-medium text-[var(--accent-secondary)]">
                   Penetration Tester · Web Application Security · Reverse Engineering
                 </p>
                 <p className="mt-1 font-mono text-xs text-[var(--text-muted)]">
@@ -244,7 +244,7 @@ export default function Home() {
                 </p>
               </div>
 
-              <p className="max-w-xl text-base leading-relaxed text-[var(--text-muted)]">
+              <p className="max-w-xl text-base sm:text-lg leading-relaxed text-[var(--text-muted)]">
                 I specialize in authorized web application penetration testing, vulnerability research, digital forensics, and reverse engineering. This portfolio documents my hands-on security assessments, lab research, verified credentials, and practical tooling — all conducted within ethical and legal boundaries.
               </p>
 
@@ -252,23 +252,23 @@ export default function Home() {
               <div className="flex flex-wrap items-center gap-3.5 pt-2 font-mono text-xs">
                 <a
                   href="#projects"
-                  className="rounded border border-[var(--accent-primary)] bg-[var(--accent-primary)] px-5 py-3 font-semibold text-[var(--bg-main)] shadow-[0_0_20px_rgba(15,139,157,0.25)] transition-all hover:bg-[var(--accent-secondary)] hover:border-[var(--accent-secondary)]"
+                  className="rounded-full border border-[var(--accent-primary)] bg-[var(--accent-primary)] px-6 py-3.5 font-semibold text-[var(--accent-contrast)] transition-all hover:bg-[var(--accent-secondary)] hover:border-[var(--accent-secondary)]"
                 >
                   Explore My Work →
                 </a>
 
                 <a
                   href="#certifications"
-                  className="rounded border border-[var(--accent-primary)]/40 bg-[var(--bg-secondary)] px-5 py-3 text-[var(--accent-primary)] transition-all hover:border-[var(--accent-primary)] hover:bg-[var(--bg-elevated)]"
+                  className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-6 py-3.5 text-[var(--accent-primary)] transition-all hover:border-[var(--accent-primary)] hover:bg-[var(--bg-elevated)]"
                 >
-                  View Certificates 📜
+                  View Certificates
                 </a>
 
                 <a
                   href="https://github.com/simplyshahriar"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded border border-[var(--border-subtle)] bg-[var(--bg-card)] px-5 py-3 text-[var(--text-main)] transition-all hover:border-[var(--accent-primary)]/40 hover:text-[var(--accent-primary)]"
+                  className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-6 py-3.5 text-[var(--text-main)] transition-all hover:border-[var(--accent-primary)]/40 hover:text-[var(--accent-primary)]"
                 >
                   GitHub Profile ↗
                 </a>
@@ -283,7 +283,7 @@ export default function Home() {
             </div>
 
             {/* Right: Technical Summary Card */}
-            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 sm:p-6 shadow-[var(--card-shadow)] font-mono text-xs">
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-[var(--card-shadow)] p-5 sm:p-6 shadow-[var(--card-shadow)] font-mono text-xs">
               <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3 text-[var(--text-muted)]">
                 <div className="flex items-center gap-2">
                   <span className="h-2.5 w-2.5 rounded-full bg-[var(--accent-primary)]/80" />
@@ -337,8 +337,8 @@ export default function Home() {
       </section>
 
       {/* ================= 2. ABOUT ================= */}
-      <section id="about" className="py-20 sm:py-24 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section id="about" className="py-24 sm:py-32 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-12 items-start">
             {/* Editorial Bio */}
             <motion.div
@@ -349,9 +349,9 @@ export default function Home() {
               className="lg:col-span-7 max-w-2xl"
             >
               <p className="font-mono text-xs uppercase tracking-[0.25em] text-[var(--accent-primary)]">
-                {"// Background & Ethical Foundation"}
+                {"Background & Ethical Foundation"}
               </p>
-              <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-main)]">
+              <h2 className="mt-2 font-display text-4xl sm:text-5xl font-bold tracking-tight text-[var(--text-main)]">
                 About Me
               </h2>
 
@@ -382,7 +382,7 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.28, delay: reduceMotion ? 0 : i * 0.05, ease: "easeOut" }}
-                  className="group rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 sm:p-6 shadow-[var(--card-shadow)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-hover)] hover:shadow-[var(--card-shadow-hover)]"
+                  className="group rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-[var(--card-shadow)] p-5 sm:p-6 shadow-[var(--card-shadow)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-hover)] hover:shadow-[var(--card-shadow-hover)]"
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-[10px] tracking-widest text-[var(--text-subtle)]">
@@ -390,7 +390,7 @@ export default function Home() {
                     </span>
                     <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-primary)]/40 transition-colors duration-200 group-hover:bg-[var(--accent-primary)]" />
                   </div>
-                  <div className="mt-3 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--accent-primary)]">
+                  <div className="mt-3 font-display text-4xl sm:text-5xl font-bold tracking-tight text-[var(--accent-primary)]">
                     {stat.value}
                   </div>
                   <div className="mt-1.5 font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
@@ -404,26 +404,30 @@ export default function Home() {
       </section>
 
       {/* ================= 3. EXPERTISE (6 CARDS) ================= */}
-      <section id="expertise" className="py-20 border-b border-[var(--border-subtle)] bg-[var(--bg-main)]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section id="expertise" className="py-24 sm:py-32 border-b border-[var(--border-subtle)] bg-[var(--bg-main)]">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
 
-          <div className="mb-12 text-center max-w-3xl mx-auto">
+          <div className="mb-16 text-center max-w-3xl mx-auto">
             <p className="font-mono text-xs uppercase tracking-[0.25em] text-[var(--accent-primary)]">
-              {"// Core Competencies"}
+              {"Core Competencies"}
             </p>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-main)]">
+            <h2 className="mt-2 font-display text-4xl sm:text-5xl font-bold tracking-tight text-[var(--text-main)]">
               Areas of Expertise
             </h2>
-            <p className="mt-2 text-sm text-[var(--text-muted)] max-w-2xl mx-auto">
+            <p className="mt-4 text-base leading-relaxed text-[var(--text-muted)] max-w-2xl mx-auto">
               Six focused domains built through hands-on labs, authorized assessments, and continuous research. Each area represents a verified skill set — no buzzwords, only demonstrated capabilities.
             </p>
           </div>
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {expertiseAreas.map((area) => (
-              <div
+            {expertiseAreas.map((area, i) => (
+              <motion.div
+                initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.28, delay: reduceMotion ? 0 : (i % 3) * 0.06, ease: "easeOut" }}
                 key={area.title}
-                className="relative rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 sm:p-7 transition-all duration-300 hover:border-[var(--accent-primary)]/40 hover:shadow-[var(--card-shadow-hover)]"
+                className="relative rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-[var(--card-shadow)] p-6 sm:p-7 transition-all duration-200 hover:-translate-y-1 hover:border-[var(--border-hover)] hover:shadow-[var(--card-shadow-hover)]"
               >
                 <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] mb-4">
                   {area.icon}
@@ -447,24 +451,24 @@ export default function Home() {
                     </span>
                   ))}
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
       {/* ================= 4. TECH STACK (4 CATEGORIES) ================= */}
-      <section id="tools" className="py-20 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section id="tools" className="py-24 sm:py-32 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
 
-          <div className="mb-12 text-center max-w-3xl mx-auto">
+          <div className="mb-16 text-center max-w-3xl mx-auto">
             <p className="font-mono text-xs uppercase tracking-[0.25em] text-[var(--accent-primary)]">
-              {"// Tooling & Technical Environment"}
+              {"Tooling & Technical Environment"}
             </p>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-main)]">
+            <h2 className="mt-2 font-display text-4xl sm:text-5xl font-bold tracking-tight text-[var(--text-main)]">
               Tech Stack & Tooling
             </h2>
-            <p className="mt-2 text-sm text-[var(--text-muted)] max-w-2xl mx-auto">
+            <p className="mt-4 text-base leading-relaxed text-[var(--text-muted)] max-w-2xl mx-auto">
               Tools, languages, and platforms I actively use for security assessments, forensic analysis, reverse engineering, and development. Categorized by function — no proficiency bars, only tools I actually use.
             </p>
           </div>
@@ -473,7 +477,7 @@ export default function Home() {
             {skillCategories.map((category) => (
               <div
                 key={category.title}
-                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 space-y-4"
+                className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-[var(--card-shadow)] p-6 space-y-4"
               >
                 <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
                   <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--text-main)]">
@@ -496,18 +500,18 @@ export default function Home() {
       </section>
 
       {/* ================= 5. PROJECTS ================= */}
-      <section id="projects" className="py-20 border-b border-[var(--border-subtle)] bg-[var(--bg-main)]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section id="projects" className="py-24 sm:py-32 border-b border-[var(--border-subtle)] bg-[var(--bg-main)]">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
 
-          <div className="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="mb-16 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.25em] text-[var(--accent-primary)]">
-                {"// Hands-on Engineering & Security Research"}
+                {"Hands-on Engineering & Security Research"}
               </p>
-              <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-main)]">
+              <h2 className="mt-2 font-display text-4xl sm:text-5xl font-bold tracking-tight text-[var(--text-main)]">
                 Featured Projects &amp; Security Research
               </h2>
-              <p className="mt-2 text-sm text-[var(--text-muted)] max-w-2xl">
+              <p className="mt-4 text-base leading-relaxed text-[var(--text-muted)] max-w-2xl">
                 Genuine security assessments, hands-on vulnerability laboratories, and practical toolkits. All projects link to public GitHub repositories.
               </p>
             </div>
@@ -523,11 +527,11 @@ export default function Home() {
 
           {/* FEATURED CASE STUDY: GoEdu Security Assessment */}
           {projects.length > 0 && (
-            <div className="mb-10 rounded-2xl border-2 border-[var(--accent-primary)]/60 bg-[var(--bg-card)] p-6 sm:p-8 shadow-[var(--card-shadow)] relative overflow-hidden">
+            <div className="mb-10 rounded-3xl border border-[var(--accent-primary)]/50 bg-[var(--bg-card)] p-6 sm:p-8 shadow-[var(--card-shadow)] relative overflow-hidden">
               <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--accent-primary)_0%,transparent_100%)] opacity-[0.05]" />
               <div className="relative flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-4">
                 <div className="flex items-center gap-2">
-                  <span className="rounded bg-[var(--accent-primary)] px-2.5 py-1 font-mono text-[11px] font-bold text-[var(--bg-main)] uppercase tracking-wider">
+                  <span className="rounded bg-[var(--accent-primary)] px-2.5 py-1 font-mono text-[11px] font-bold text-[var(--accent-contrast)] uppercase tracking-wider">
                     FEATURED RESEARCH
                   </span>
                   <span className="font-mono text-xs text-[var(--accent-secondary)]">
@@ -587,7 +591,7 @@ export default function Home() {
                   <div className="pt-2">
                     <Link
                       href={`/projects/${projects[0].slug}`}
-                      className="inline-flex items-center gap-1.5 rounded border border-[var(--accent-primary)] bg-[var(--accent-primary)] px-4 py-2 font-mono text-xs font-semibold text-[var(--bg-main)] hover:bg-[var(--accent-secondary)] hover:border-[var(--accent-secondary)] transition-colors"
+                      className="inline-flex items-center gap-1.5 rounded border border-[var(--accent-primary)] bg-[var(--accent-primary)] px-4 py-2 font-mono text-xs font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-secondary)] hover:border-[var(--accent-secondary)] transition-colors"
                     >
                       Read Full Case Study →
                     </Link>
@@ -602,7 +606,7 @@ export default function Home() {
             {projects.slice(1).map((p) => (
               <div
                 key={p.number}
-                className="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 transition-all duration-300 hover:border-[var(--accent-primary)]/40 hover:shadow-[var(--card-shadow-hover)]"
+                className="flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-[var(--card-shadow)] p-6 transition-all duration-200 hover:-translate-y-1 hover:border-[var(--border-hover)] hover:shadow-[var(--card-shadow-hover)]"
               >
                 <div>
                   <div className="flex items-center justify-between font-mono text-xs text-[var(--text-muted)] border-b border-[var(--border-subtle)] pb-3">
@@ -667,17 +671,17 @@ export default function Home() {
       <CertificationsGallery />
 
       {/* ================= 7. RESEARCH NOTES ================= */}
-      <section id="research" className="py-20 border-b border-[var(--border-subtle)] bg-[var(--bg-main)]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section id="research" className="py-24 sm:py-32 border-b border-[var(--border-subtle)] bg-[var(--bg-main)]">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
 
-          <div className="mb-12 text-center max-w-3xl mx-auto">
+          <div className="mb-16 text-center max-w-3xl mx-auto">
             <p className="font-mono text-xs uppercase tracking-[0.25em] text-[var(--accent-primary)]">
-              {"// Technical Documentation & Learning"}
+              {"Technical Documentation & Learning"}
             </p>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-main)]">
+            <h2 className="mt-2 font-display text-4xl sm:text-5xl font-bold tracking-tight text-[var(--text-main)]">
               Research Notes &amp; Knowledge Base
             </h2>
-            <p className="mt-2 text-sm text-[var(--text-muted)] max-w-2xl mx-auto">
+            <p className="mt-4 text-base leading-relaxed text-[var(--text-muted)] max-w-2xl mx-auto">
               Structured documentation of security research methodology, testing checklists, and vulnerability classification principles gathered through authorized labs and independent study.
             </p>
           </div>
@@ -706,7 +710,7 @@ export default function Home() {
               <Link
                 key={i}
                 href={`/research/${r.slug}`}
-                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 space-y-3 transition-all duration-300 hover:border-[var(--accent-primary)]/40 hover:shadow-[var(--card-shadow-hover)]"
+                className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-[var(--card-shadow)] p-6 space-y-3 transition-all duration-200 hover:-translate-y-1 hover:border-[var(--border-hover)] hover:shadow-[var(--card-shadow-hover)]"
               >
                 <div className="flex items-center justify-between font-mono text-[10px]">
                   <span className="text-[var(--accent-primary)] uppercase">{r.category}</span>
@@ -725,17 +729,17 @@ export default function Home() {
       </section>
 
       {/* ================= 8. JOURNEY TIMELINE ================= */}
-      <section id="journey" className="py-20 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section id="journey" className="py-24 sm:py-32 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
 
-          <div className="mb-12 text-center max-w-3xl mx-auto">
+          <div className="mb-16 text-center max-w-3xl mx-auto">
             <p className="font-mono text-xs uppercase tracking-[0.25em] text-[var(--accent-primary)]">
-              {"// Continuous Technical Learning"}
+              {"Continuous Technical Learning"}
             </p>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-main)]">
+            <h2 className="mt-2 font-display text-4xl sm:text-5xl font-bold tracking-tight text-[var(--text-main)]">
               Learning Journey &amp; Milestones
             </h2>
-            <p className="mt-2 text-sm text-[var(--text-muted)] max-w-2xl mx-auto">
+            <p className="mt-4 text-base leading-relaxed text-[var(--text-muted)] max-w-2xl mx-auto">
               A public record of project milestones, skill acquisition, and research progression from 2024 to present.
             </p>
           </div>
@@ -763,15 +767,15 @@ export default function Home() {
                     <div
                       className={`relative z-10 flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-xl border font-mono text-xs sm:text-sm font-bold shadow-[var(--card-shadow)] transition-all duration-200 ${
                         isCurrent
-                          ? "border-[var(--accent-primary)]/50 bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] group-hover:bg-[var(--accent-primary)] group-hover:text-[var(--bg-main)]"
-                          : "border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--accent-primary)] group-hover:border-[var(--accent-primary)] group-hover:bg-[var(--accent-primary)] group-hover:text-[var(--bg-main)]"
+                          ? "border-[var(--accent-primary)]/50 bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] group-hover:bg-[var(--accent-primary)] group-hover:text-[var(--accent-contrast)]"
+                          : "border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--accent-primary)] group-hover:border-[var(--accent-primary)] group-hover:bg-[var(--accent-primary)] group-hover:text-[var(--accent-contrast)]"
                       }`}
                     >
                       <span>{milestone.year}</span>
                     </div>
 
                     {/* Content Card */}
-                    <div className="flex-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 sm:p-6 shadow-[var(--card-shadow)] transition-all duration-200 group-hover:border-[var(--border-hover)] group-hover:shadow-[var(--card-shadow-hover)]">
+                    <div className="flex-1 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-[var(--card-shadow)] p-5 sm:p-6 shadow-[var(--card-shadow)] transition-all duration-200 group-hover:border-[var(--border-hover)] group-hover:shadow-[var(--card-shadow-hover)]">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <h3 className="font-display text-lg sm:text-xl font-bold text-[var(--text-main)] transition-colors duration-200 group-hover:text-[var(--accent-primary)]">
                           {milestone.title}
@@ -793,13 +797,13 @@ export default function Home() {
       </section>
 
       {/* ================= 9. CONTACT ================= */}
-      <section id="contact" className="py-24 bg-[var(--bg-main)] relative overflow-hidden">
+      <section id="contact" className="py-24 sm:py-32 bg-[var(--bg-main)] relative overflow-hidden">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute right-1/4 top-1/2 -translate-y-1/2 h-[450px] w-[500px] rounded-full bg-[var(--accent-primary)]/[0.03] blur-[140px]"
         />
 
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
 
           <div className="mb-14 max-w-3xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-primary)]/30 bg-[var(--accent-primary)]/[0.08] px-3.5 py-1 font-mono text-xs text-[var(--accent-primary)]">
@@ -836,7 +840,7 @@ export default function Home() {
                     className="group flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-3.5 transition-all hover:border-[var(--accent-primary)]/50 hover:bg-[var(--bg-elevated)]"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] group-hover:bg-[var(--accent-primary)] group-hover:text-[var(--bg-main)] transition-colors">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] group-hover:bg-[var(--accent-primary)] group-hover:text-[var(--accent-contrast)] transition-colors">
                         <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                         </svg>
@@ -857,7 +861,7 @@ export default function Home() {
                     className="group flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-3.5 transition-all hover:border-[var(--accent-primary)]/50 hover:bg-[var(--bg-elevated)]"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] group-hover:bg-[var(--accent-primary)] group-hover:text-[var(--bg-main)] transition-colors">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] group-hover:bg-[var(--accent-primary)] group-hover:text-[var(--accent-contrast)] transition-colors">
                         <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
                       </div>
                       <div>
@@ -876,7 +880,7 @@ export default function Home() {
                     className="group flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-3.5 transition-all hover:border-[var(--accent-primary)]/50 hover:bg-[var(--bg-elevated)]"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] group-hover:bg-[var(--accent-primary)] group-hover:text-[var(--bg-main)] transition-colors">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] group-hover:bg-[var(--accent-primary)] group-hover:text-[var(--accent-contrast)] transition-colors">
                         <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
                       </div>
                       <div>
@@ -895,7 +899,7 @@ export default function Home() {
                     className="group flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-3.5 transition-all hover:border-[var(--accent-primary)]/50 hover:bg-[var(--bg-elevated)]"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] group-hover:bg-[var(--accent-primary)] group-hover:text-[var(--bg-main)] transition-colors">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] group-hover:bg-[var(--accent-primary)] group-hover:text-[var(--accent-contrast)] transition-colors">
                         <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.162c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                       </div>
                       <div>
@@ -962,7 +966,7 @@ export default function Home() {
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
                       placeholder="Enter your name"
-                      className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 py-3 text-[var(--text-main)] outline-none placeholder:text-[var(--text-subtle)]/40 focus:border-[var(--accent-primary)] focus:ring-1 focus:ring-[var(--accent-primary)] transition-all"
+                      className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 py-3 text-[var(--text-main)] outline-none placeholder:text-[var(--text-subtle)]/40 focus:border-[var(--accent-primary)] focus:ring-1 focus:ring-[var(--accent-primary)] transition-all"
                     />
                   </div>
 
@@ -977,7 +981,7 @@ export default function Home() {
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
                       placeholder="you@example.com"
-                      className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 py-3 text-[var(--text-main)] outline-none placeholder:text-[var(--text-subtle)]/40 focus:border-[var(--accent-primary)] focus:ring-1 focus:ring-[var(--accent-primary)] transition-all"
+                      className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 py-3 text-[var(--text-main)] outline-none placeholder:text-[var(--text-subtle)]/40 focus:border-[var(--accent-primary)] focus:ring-1 focus:ring-[var(--accent-primary)] transition-all"
                     />
                   </div>
                 </div>
@@ -989,7 +993,7 @@ export default function Home() {
                   <select
                     value={form.topic}
                     onChange={(e) => setForm({ ...form, topic: e.target.value })}
-                    className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 py-3 text-[var(--text-main)] outline-none focus:border-[var(--accent-primary)] focus:ring-1 focus:ring-[var(--accent-primary)] transition-all"
+                    className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 py-3 text-[var(--text-main)] outline-none focus:border-[var(--accent-primary)] focus:ring-1 focus:ring-[var(--accent-primary)] transition-all"
                   >
                     <option value="WordPress Security & Malware Removal">WordPress Malware Removal &amp; Hardening</option>
                     <option value="Penetration Testing Inquiry">Web Application Penetration Testing</option>
@@ -1012,14 +1016,14 @@ export default function Home() {
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
                     placeholder="Describe your project, security inquiry, or request in detail..."
-                    className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 py-3 text-[var(--text-main)] outline-none placeholder:text-[var(--text-subtle)]/40 focus:border-[var(--accent-primary)] focus:ring-1 focus:ring-[var(--accent-primary)] transition-all leading-relaxed"
+                    className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 py-3 text-[var(--text-main)] outline-none placeholder:text-[var(--text-subtle)]/40 focus:border-[var(--accent-primary)] focus:ring-1 focus:ring-[var(--accent-primary)] transition-all leading-relaxed"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full rounded-lg border border-[var(--accent-primary)] bg-[var(--accent-primary)] py-3.5 text-xs font-semibold text-[var(--bg-main)] shadow-[0_0_20px_rgba(15,139,157,0.25)] transition-all hover:bg-[var(--accent-secondary)] hover:border-[var(--accent-secondary)] hover:shadow-[0_0_25px_rgba(26,159,181,0.35)] disabled:opacity-50 cursor-pointer"
+                  className="w-full rounded-xl border border-[var(--accent-primary)] bg-[var(--accent-primary)] py-3.5 text-xs font-semibold text-[var(--accent-contrast)] transition-all hover:bg-[var(--accent-secondary)] hover:border-[var(--accent-secondary)] hover:shadow-[var(--card-shadow-hover)] disabled:opacity-50 cursor-pointer"
                 >
                   {submitting ? "Transmitting Message..." : "Send Message →"}
                 </button>

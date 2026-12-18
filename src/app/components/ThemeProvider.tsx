@@ -10,7 +10,7 @@ interface ThemeContextType {
 }
 
 const ThemeContext = createContext<ThemeContextType>({
-  theme: "light",
+  theme: "dark",
   toggleTheme: () => {},
 });
 
@@ -20,9 +20,9 @@ export function useTheme() {
 
 /** Read the stored theme synchronously so SSR renders the correct initial color scheme without a flash. */
 function getInitialTheme(): Theme {
-  if (typeof window === "undefined") return "light";
+  if (typeof window === "undefined") return "dark";
   const stored = localStorage.getItem("portfolio-theme") as Theme | null;
-  return stored === "dark" || stored === "light" ? stored : "light";
+  return stored === "dark" || stored === "light" ? stored : "dark";
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
