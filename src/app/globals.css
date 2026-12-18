@@ -138,3 +138,15 @@ section[id] {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ===== TOOLS TICKER ===== */
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ticker-track {
+  animation: ticker-scroll 60s linear infinite;
+}
+.ticker-track:hover {
+  animation-play-state: paused;
+}

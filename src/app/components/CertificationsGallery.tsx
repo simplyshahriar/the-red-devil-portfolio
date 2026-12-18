@@ -170,16 +170,16 @@ export default function CertificationsGallery() {
   };
 
   return (
-    <section id="certifications" className="py-20 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
+    <section id="certifications" className="py-24 sm:py-32 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}
         <div className="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.25em] text-[var(--accent-primary)]">
-              {"// Verified Credentials & Learning"}
+              {"05 — Verified Credentials & Learning"}
             </p>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-main)]">
+            <h2 className="mt-2 font-display text-4xl sm:text-6xl font-bold leading-[1.02] tracking-tight text-[var(--text-main)]">
               Certifications &amp; Achievements
             </h2>
             <p className="mt-2 text-sm text-[var(--text-muted)] max-w-2xl">

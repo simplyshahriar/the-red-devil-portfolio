@@ -43,6 +43,23 @@ const ICON_MAP = {
   ),
 };
 
+
+function SectionHeader({ index, eyebrow, title, intro }: { index: string; eyebrow: string; title: string; intro?: string }) {
+  return (
+    <div className="mb-14 sm:mb-20">
+      <div className="flex items-center gap-4 font-mono text-xs uppercase tracking-[0.25em]">
+        <span className="text-[var(--accent-primary)] font-bold">{index}</span>
+        <span className="text-[var(--text-muted)]">{eyebrow}</span>
+        <span aria-hidden="true" className="h-px flex-1 bg-[var(--border-subtle)]" />
+      </div>
+      <div className="mt-6 grid gap-6 lg:grid-cols-12 lg:items-end">
+        <h2 className="lg:col-span-7 font-display text-4xl sm:text-6xl font-bold tracking-tight leading-[1.02] text-[var(--text-main)]">{title}</h2>
+        {intro && <p className="lg:col-span-5 text-base leading-relaxed text-[var(--text-muted)] lg:pb-1">{intro}</p>}
+      </div>
+    </div>
+  );
+}
+
 export default function Home() {
   const reduceMotion = useReducedMotion();
   const [form, setForm] = useState({
@@ -209,288 +226,197 @@ export default function Home() {
     },
   ];
 
+  const stats = [
+    { value: "6", label: "Expertise Areas" },
+    { value: "5+", label: "Real Projects" },
+    { value: "7", label: "Certifications" },
+    { value: "3", label: "Research Notes" },
+  ];
+  const tickerSkills = skillCategories.flatMap((c) => c.skills);
+  const bentoSpans = ["lg:col-span-4", "lg:col-span-2", "lg:col-span-2", "lg:col-span-4", "lg:col-span-3", "lg:col-span-3"];
+  const researchNotes = [
+    { title: "Web Application Security Fundamentals", category: "WEB SECURITY", slug: "web-application-security", desc: "Core concepts, common risks (OWASP Top 10), testing methodology, and a structured learning path for web application penetration testing." },
+    { title: "Reconnaissance & OSINT Fundamentals", category: "OSINT & RECON", slug: "osint-recon-fundamentals", desc: "Research methodology, source verification, passive information gathering, and responsible use of publicly available information for attack surface mapping." },
+    { title: "Responsible Security Research Practices", category: "METHODOLOGY", slug: "responsible-security-research", desc: "Scope definition, authorization, evidence collection, clear reporting, and ethical boundaries for coordinated vulnerability disclosure." },
+  ];
+
   return (
     <main className="min-h-screen bg-[var(--bg-main)] text-[var(--text-main)] font-sans selection:bg-[var(--selection-bg)] selection:text-[var(--selection-text)]">
 
-      {/* ================= 1. HERO ================= */}
-      <section
-        id="hero"
-        className="relative pt-36 pb-24 sm:pt-48 sm:pb-36 border-b border-[var(--border-subtle)] overflow-hidden"
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2 h-[450px] w-[550px] rounded-full bg-[var(--accent-primary)]/[0.06] blur-[150px]"
-        />
+      {/* ================= HERO — editorial split ================= */}
+      <section id="hero" className="relative overflow-hidden border-b border-[var(--border-subtle)]">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-0 h-[520px] w-[520px] rounded-full bg-[var(--accent-primary)]/[0.07] blur-[160px]" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-32 sm:pt-40">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-6 font-mono text-[11px] uppercase tracking-[0.2em]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-primary)]/40 bg-[var(--accent-primary)]/[0.08] px-3.5 py-1.5 text-[var(--accent-primary)]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-primary)] animate-pulse" />
+              Available for authorized security work
+            </span>
+            <span className="hidden md:inline text-[var(--text-muted)]">Cybersecurity Researcher · Penetration Tester · Reverse Engineer</span>
+          </div>
 
-        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 items-center">
+          <h1 className="mt-10 font-display font-bold tracking-tight leading-[0.95] text-[clamp(3rem,9vw,7.5rem)]">
+            Hasnain<br />
+            <span className="text-[var(--accent-primary)]">Shahriar</span>
+            <span aria-hidden="true" className="text-[var(--text-subtle)]">.</span>
+          </h1>
 
-            {/* Left Content */}
-            <div className="space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-primary)]/30 bg-[var(--accent-primary)]/[0.08] px-3.5 py-1 font-mono text-xs text-[var(--accent-primary)]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-primary)] animate-pulse" />
-                <span>CYBERSECURITY RESEARCHER · PENETRATION TESTER · REVERSE ENGINEER</span>
-              </div>
-
+          <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-10 pb-16 sm:pb-20">
+            <div className="lg:col-span-7 flex flex-col justify-between gap-10">
               <div>
-                <h1 className="font-display text-5xl sm:text-7xl font-bold tracking-tight leading-[1.05] text-[var(--text-main)]">
-                  Hasnain Shahriar
-                </h1>
-                <p className="mt-5 font-display text-xl sm:text-2xl font-medium text-[var(--accent-secondary)]">
+                <p className="font-display text-2xl sm:text-3xl font-medium leading-snug">
                   Penetration Tester · Web Application Security · Reverse Engineering
                 </p>
-                <p className="mt-1 font-mono text-xs text-[var(--text-muted)]">
+                <p className="mt-2 font-mono text-xs text-[var(--text-muted)]">
                   Cybersecurity Researcher · Digital Forensics · AI-Assisted Development
                 </p>
+                <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-[var(--text-muted)]">
+                  I specialize in authorized web application penetration testing, vulnerability research, digital forensics, and reverse engineering. This portfolio documents my hands-on security assessments, lab research, verified credentials, and practical tooling — all conducted within ethical and legal boundaries.
+                </p>
               </div>
-
-              <p className="max-w-xl text-base sm:text-lg leading-relaxed text-[var(--text-muted)]">
-                I specialize in authorized web application penetration testing, vulnerability research, digital forensics, and reverse engineering. This portfolio documents my hands-on security assessments, lab research, verified credentials, and practical tooling — all conducted within ethical and legal boundaries.
-              </p>
-
-              {/* Action Buttons */}
-              <div className="flex flex-wrap items-center gap-3.5 pt-2 font-mono text-xs">
-                <a
-                  href="#projects"
-                  className="rounded-full border border-[var(--accent-primary)] bg-[var(--accent-primary)] px-6 py-3.5 font-semibold text-[var(--accent-contrast)] transition-all hover:bg-[var(--accent-secondary)] hover:border-[var(--accent-secondary)]"
-                >
-                  Explore My Work →
-                </a>
-
-                <a
-                  href="#certifications"
-                  className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-6 py-3.5 text-[var(--accent-primary)] transition-all hover:border-[var(--accent-primary)] hover:bg-[var(--bg-elevated)]"
-                >
-                  View Certificates
-                </a>
-
-                <a
-                  href="https://github.com/simplyshahriar"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-6 py-3.5 text-[var(--text-main)] transition-all hover:border-[var(--accent-primary)]/40 hover:text-[var(--accent-primary)]"
-                >
-                  GitHub Profile ↗
-                </a>
-
-                <a
-                  href="#contact"
-                  className="rounded border border-transparent px-3 py-3 text-[var(--text-muted)] hover:text-[var(--accent-primary)] transition-colors"
-                >
-                  Contact Me
-                </a>
+              <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
+                <a href="#projects" className="rounded-full bg-[var(--accent-primary)] px-7 py-3.5 font-semibold text-[var(--accent-contrast)] transition-colors duration-200 hover:bg-[var(--accent-secondary)]">Explore My Work →</a>
+                <a href="#certifications" className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-7 py-3.5 text-[var(--accent-primary)] transition-colors duration-200 hover:border-[var(--border-hover)]">View Certificates</a>
+                <a href="https://github.com/simplyshahriar" target="_blank" rel="noopener noreferrer" className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-7 py-3.5 transition-colors duration-200 hover:border-[var(--border-hover)] hover:text-[var(--accent-primary)]">GitHub Profile ↗</a>
+                <a href="#contact" className="px-2 py-3.5 text-[var(--text-muted)] underline-offset-4 transition-colors duration-200 hover:text-[var(--accent-primary)] hover:underline">Contact Me</a>
               </div>
             </div>
 
-            {/* Right: Technical Summary Card */}
-            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-[var(--card-shadow)] p-5 sm:p-6 shadow-[var(--card-shadow)] font-mono text-xs">
-              <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3 text-[var(--text-muted)]">
-                <div className="flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[var(--accent-primary)]/80" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-[var(--accent-secondary)]/80" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-[var(--text-subtle)]/20" />
+            <aside className="lg:col-span-5 lg:-mt-24">
+              <div className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 shadow-[var(--card-shadow)] font-mono text-xs">
+                <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-4 text-[var(--text-muted)]">
+                  <span className="flex items-center gap-2">
+                    <span className="h-2.5 w-2.5 rounded-full bg-[var(--accent-primary)]/80" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[var(--accent-secondary)]/60" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[var(--text-subtle)]/30" />
+                  </span>
+                  <span>security_operator.log</span>
+                  <span className="text-[var(--accent-primary)] text-[10px] tracking-widest">VERIFIED</span>
                 </div>
-                <span>security_operator.log</span>
-                <span className="text-[var(--accent-primary)] text-[10px]">VERIFIED</span>
-              </div>
-
-              <div className="mt-4 space-y-3 leading-relaxed text-[var(--text-muted)]">
-                <div className="text-[var(--text-main)]">
-                  <span className="text-[var(--accent-primary)] font-bold">shahriar@sec-terminal:~$</span> status --full
-                </div>
-
-                <div className="rounded border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-3 text-[11px] space-y-2">
-                  <div className="flex justify-between">
-                    <span className="text-[var(--text-muted)]">RESEARCHER:</span>
-                    <span className="text-[var(--text-main)] font-semibold">Hasnain Shahriar</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-[var(--text-muted)]">CORE PILLARS:</span>
-                    <span className="text-[var(--accent-primary)]">Web App Sec · Pentesting · RE · Forensics · AI</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-[var(--text-muted)]">SPECIALIZATION:</span>
-                    <span className="text-[var(--accent-secondary)]">VAPT · Vuln Research · Binary Analysis</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-[var(--text-muted)]">FEATURED WORK:</span>
-                    <span className="text-[var(--accent-primary)]">GoEdu Security Assessment</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-[var(--text-muted)]">LATEST CREDENTIAL:</span>
-                    <span className="text-[var(--accent-secondary)]">Claude 101 (Anthropic)</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-[var(--text-muted)]">ETHICAL POLICY:</span>
-                    <span className="text-[var(--text-main)]">100% Authorized & Responsible</span>
-                  </div>
-                </div>
-
-                <p className="text-[11px] text-[var(--text-subtle)]">
+                <p className="mt-5 text-[var(--text-main)]"><span className="text-[var(--accent-primary)] font-bold">shahriar@sec-terminal:~$</span> status --full</p>
+                <dl className="mt-4 divide-y divide-[var(--border-subtle)]">
+                  {[
+                    ["RESEARCHER", "Hasnain Shahriar"],
+                    ["CORE PILLARS", "Web App Sec · Pentesting · RE · Forensics · AI"],
+                    ["SPECIALIZATION", "VAPT · Vuln Research · Binary Analysis"],
+                    ["FEATURED WORK", "GoEdu Security Assessment"],
+                    ["LATEST CREDENTIAL", "Claude 101 (Anthropic)"],
+                    ["ETHICAL POLICY", "100% Authorized & Responsible"],
+                  ].map(([k, v]) => (
+                    <div key={k} className="flex items-baseline justify-between gap-4 py-3">
+                      <dt className="shrink-0 text-[10px] tracking-widest text-[var(--text-subtle)]">{k}</dt>
+                      <dd className="text-right font-medium text-[var(--text-main)]">{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-4 rounded-xl bg-[var(--bg-secondary)] p-3.5 text-[11px] leading-relaxed text-[var(--text-muted)]">
                   [SAFE HARBOR] All activities adhere to ethical boundaries, non-destructive methodologies, and coordinated disclosure.
                 </p>
               </div>
-            </div>
-
+            </aside>
           </div>
-        </div>
-      </section>
 
-      {/* ================= 2. ABOUT ================= */}
-      <section id="about" className="py-24 sm:py-32 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-12 items-start">
-            {/* Editorial Bio */}
-            <motion.div
-              initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.28, ease: "easeOut" }}
-              className="lg:col-span-7 max-w-2xl"
-            >
-              <p className="font-mono text-xs uppercase tracking-[0.25em] text-[var(--accent-primary)]">
-                {"Background & Ethical Foundation"}
-              </p>
-              <h2 className="mt-2 font-display text-4xl sm:text-5xl font-bold tracking-tight text-[var(--text-main)]">
-                About Me
-              </h2>
-
-              <div className="mt-6 space-y-5 text-base sm:text-[17px] leading-[1.75] text-[var(--text-muted)]">
-                <p>
-                  I am <span className="text-[var(--text-main)] font-medium">Hasnain Shahriar</span>, a cybersecurity researcher, penetration tester, and reverse engineer with a focus on web application security, digital forensics, and AI-assisted security workflows.
-                </p>
-                <p>
-                  My hands-on journey encompasses practical web application security assessments, vulnerability research, binary analysis, malware investigation, and ethical system security testing inside controlled virtual lab environments.
-                </p>
-                <p>
-                  I prioritize transparency, continuous practical learning, and strict adherence to ethical standards. When performing vulnerability assessments — such as my security research on the GoEdu platform — I maintain rigorous documentation, preserve technical evidence, and practice responsible communication with relevant stakeholders.
-                </p>
+          {/* Stats strip */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-[var(--border-subtle)]">
+            {stats.map((stat, i) => (
+              <div key={stat.label} className={`py-8 pr-6 ${i > 0 ? "lg:border-l lg:border-[var(--border-subtle)] lg:pl-8" : ""}`}>
+                <div className="font-display text-5xl sm:text-6xl font-bold tracking-tight text-[var(--accent-primary)]">{stat.value}</div>
+                <div className="mt-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)]">{stat.label}</div>
               </div>
-            </motion.div>
-
-            {/* Stats Grid */}
-            <div className="lg:col-span-5 lg:pt-8 grid grid-cols-2 gap-4 sm:gap-5">
-              {[
-                { value: "6", label: "Expertise Areas", index: "01" },
-                { value: "5+", label: "Real Projects", index: "02" },
-                { value: "7", label: "Certifications", index: "03" },
-                { value: "3", label: "Research Notes", index: "04" },
-              ].map((stat, i) => (
-                <motion.div
-                  key={stat.label}
-                  initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.28, delay: reduceMotion ? 0 : i * 0.05, ease: "easeOut" }}
-                  className="group rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-[var(--card-shadow)] p-5 sm:p-6 shadow-[var(--card-shadow)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-hover)] hover:shadow-[var(--card-shadow-hover)]"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] tracking-widest text-[var(--text-subtle)]">
-                      {stat.index}
-                    </span>
-                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-primary)]/40 transition-colors duration-200 group-hover:bg-[var(--accent-primary)]" />
-                  </div>
-                  <div className="mt-3 font-display text-4xl sm:text-5xl font-bold tracking-tight text-[var(--accent-primary)]">
-                    {stat.value}
-                  </div>
-                  <div className="mt-1.5 font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
-                    {stat.label}
-                  </div>
-                </motion.div>
-              ))}
-            </div>
+            ))}
           </div>
         </div>
-      </section>
 
-      {/* ================= 3. EXPERTISE (6 CARDS) ================= */}
-      <section id="expertise" className="py-24 sm:py-32 border-b border-[var(--border-subtle)] bg-[var(--bg-main)]">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-
-          <div className="mb-16 text-center max-w-3xl mx-auto">
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-[var(--accent-primary)]">
-              {"Core Competencies"}
-            </p>
-            <h2 className="mt-2 font-display text-4xl sm:text-5xl font-bold tracking-tight text-[var(--text-main)]">
-              Areas of Expertise
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-[var(--text-muted)] max-w-2xl mx-auto">
-              Six focused domains built through hands-on labs, authorized assessments, and continuous research. Each area represents a verified skill set — no buzzwords, only demonstrated capabilities.
-            </p>
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {expertiseAreas.map((area, i) => (
-              <motion.div
-                initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.28, delay: reduceMotion ? 0 : (i % 3) * 0.06, ease: "easeOut" }}
-                key={area.title}
-                className="relative rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-[var(--card-shadow)] p-6 sm:p-7 transition-all duration-200 hover:-translate-y-1 hover:border-[var(--border-hover)] hover:shadow-[var(--card-shadow-hover)]"
-              >
-                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] mb-4">
-                  {area.icon}
-                </div>
-
-                <h3 className="font-display text-xl font-bold text-[var(--text-main)]">
-                  {area.title}
-                </h3>
-
-                <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
-                  {area.description}
-                </p>
-
-                <div className="mt-5 flex flex-wrap gap-1.5 font-mono text-[10px]">
-                  {area.details.map((detail) => (
-                    <span
-                      key={detail}
-                      className="rounded border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-2.5 py-1 text-[var(--text-muted)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)]/40 transition-colors"
-                    >
-                      {detail}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
+        {/* Tools ticker */}
+        <div className="relative border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-4 overflow-hidden" aria-label="Tools and technologies">
+          <div className="ticker-track flex w-max items-center gap-8 pr-8 font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+            {[...tickerSkills, ...tickerSkills].map((skill, i) => (
+              <span key={i} aria-hidden={i >= tickerSkills.length} className="flex items-center gap-8 whitespace-nowrap">
+                {skill}
+                <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[var(--accent-primary)]" />
+              </span>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ================= 4. TECH STACK (4 CATEGORIES) ================= */}
-      <section id="tools" className="py-24 sm:py-32 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-
-          <div className="mb-16 text-center max-w-3xl mx-auto">
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-[var(--accent-primary)]">
-              {"Tooling & Technical Environment"}
-            </p>
-            <h2 className="mt-2 font-display text-4xl sm:text-5xl font-bold tracking-tight text-[var(--text-main)]">
-              Tech Stack & Tooling
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-[var(--text-muted)] max-w-2xl mx-auto">
-              Tools, languages, and platforms I actively use for security assessments, forensic analysis, reverse engineering, and development. Categorized by function — no proficiency bars, only tools I actually use.
-            </p>
+      {/* ================= 01 ABOUT ================= */}
+      <section id="about" className="py-24 sm:py-32 border-b border-[var(--border-subtle)]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeader index="01" eyebrow="Background & Ethical Foundation" title="About Me" />
+          <div className="grid gap-12 lg:grid-cols-12">
+            <motion.div
+              initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.28, ease: "easeOut" }}
+              className="lg:col-span-7 space-y-6"
+            >
+              <p className="font-display text-2xl sm:text-[28px] font-medium leading-snug text-[var(--text-main)]">
+                I am <span className="text-[var(--accent-primary)]">Hasnain Shahriar</span>, a cybersecurity researcher, penetration tester, and reverse engineer with a focus on web application security, digital forensics, and AI-assisted security workflows.
+              </p>
+              <p className="max-w-2xl text-base sm:text-[17px] leading-[1.8] text-[var(--text-muted)]">
+                My hands-on journey encompasses practical web application security assessments, vulnerability research, binary analysis, malware investigation, and ethical system security testing inside controlled virtual lab environments.
+              </p>
+            </motion.div>
+            <div className="lg:col-span-5">
+              <div className="lg:sticky lg:top-28 rounded-3xl border-l-2 border-[var(--accent-primary)] bg-[var(--bg-secondary)] p-7 sm:p-8">
+                <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--accent-primary)]">Working principle</p>
+                <p className="mt-4 text-base leading-[1.8] text-[var(--text-muted)]">
+                  I prioritize transparency, continuous practical learning, and strict adherence to ethical standards. When performing vulnerability assessments — such as my security research on the GoEdu platform — I maintain rigorous documentation, preserve technical evidence, and practice responsible communication with relevant stakeholders.
+                </p>
+              </div>
+            </div>
           </div>
+        </div>
+      </section>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {skillCategories.map((category) => (
-              <div
-                key={category.title}
-                className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-[var(--card-shadow)] p-6 space-y-4"
+      {/* ================= 02 EXPERTISE — bento ================= */}
+      <section id="expertise" className="py-24 sm:py-32 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeader index="02" eyebrow="Core Competencies" title="Areas of Expertise" intro="Six focused domains built through hands-on labs, authorized assessments, and continuous research. Each area represents a verified skill set — no buzzwords, only demonstrated capabilities." />
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-6">
+            {expertiseAreas.map((area, i) => (
+              <motion.article
+                key={area.title}
+                initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.28, delay: reduceMotion ? 0 : (i % 3) * 0.06, ease: "easeOut" }}
+                className={`group relative flex flex-col rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-7 sm:p-8 shadow-[var(--card-shadow)] transition-all duration-200 hover:-translate-y-1 hover:border-[var(--border-hover)] hover:shadow-[var(--card-shadow-hover)] ${bentoSpans[i]}`}
               >
-                <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
-                  <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--text-main)]">
-                    {category.title}
-                  </h3>
-                  <span className="w-2 h-2 rounded-full" style={{ backgroundColor: category.color }} />
+                <div className="flex items-start justify-between">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] transition-colors duration-200 group-hover:bg-[var(--accent-primary)] group-hover:text-[var(--accent-contrast)]">{area.icon}</div>
+                  <span className="font-display text-4xl font-bold text-[var(--text-subtle)]/25">{String(i + 1).padStart(2, "0")}</span>
                 </div>
-                <ul className="space-y-2 font-mono text-xs text-[var(--text-muted)]">
+                <h3 className={`mt-6 font-display font-bold text-[var(--text-main)] ${i % 3 === 0 ? "text-2xl sm:text-3xl" : "text-xl"}`}>{area.title}</h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-[var(--text-muted)]">{area.description}</p>
+                <div className="mt-6 flex flex-wrap gap-1.5 font-mono text-[10px]">
+                  {area.details.map((detail) => (
+                    <span key={detail} className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-2.5 py-1 text-[var(--text-muted)] transition-colors duration-200 hover:border-[var(--border-hover)] hover:text-[var(--accent-primary)]">{detail}</span>
+                  ))}
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ================= 03 TOOLS — grouped rows ================= */}
+      <section id="tools" className="py-24 sm:py-32 border-b border-[var(--border-subtle)]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeader index="03" eyebrow="Tooling & Technical Environment" title="Tech Stack & Tooling" intro="Tools, languages, and platforms I actively use for security assessments, forensic analysis, reverse engineering, and development. Categorized by function — no proficiency bars, only tools I actually use." />
+          <div className="border-t border-[var(--border-subtle)]">
+            {skillCategories.map((category, i) => (
+              <div key={category.title} className="grid gap-5 border-b border-[var(--border-subtle)] py-8 lg:grid-cols-12 lg:gap-8">
+                <div className="lg:col-span-3 flex items-baseline gap-3">
+                  <span className="font-mono text-xs text-[var(--accent-primary)]">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="font-display text-xl font-bold">{category.title}</h3>
+                  <span className="h-2 w-2 shrink-0 translate-y-[-2px] rounded-full" style={{ backgroundColor: category.color }} />
+                </div>
+                <ul className="lg:col-span-9 flex flex-wrap gap-2">
                   {category.skills.map((skill) => (
-                    <li key={skill} className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: category.color, opacity: 0.5 }} />
-                      <span className="hover:text-[var(--text-main)] transition-colors">{skill}</span>
-                    </li>
+                    <li key={skill} className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-2 font-mono text-xs text-[var(--text-muted)] transition-colors duration-200 hover:border-[var(--border-hover)] hover:text-[var(--text-main)]">{skill}</li>
                   ))}
                 </ul>
               </div>
@@ -499,295 +425,138 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ================= 5. PROJECTS ================= */}
-      <section id="projects" className="py-24 sm:py-32 border-b border-[var(--border-subtle)] bg-[var(--bg-main)]">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-
-          <div className="mb-16 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-[0.25em] text-[var(--accent-primary)]">
-                {"Hands-on Engineering & Security Research"}
-              </p>
-              <h2 className="mt-2 font-display text-4xl sm:text-5xl font-bold tracking-tight text-[var(--text-main)]">
-                Featured Projects &amp; Security Research
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-[var(--text-muted)] max-w-2xl">
-                Genuine security assessments, hands-on vulnerability laboratories, and practical toolkits. All projects link to public GitHub repositories.
-              </p>
-            </div>
-            <a
-              href="https://github.com/simplyshahriar"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono text-xs text-[var(--accent-primary)] hover:underline"
-            >
-              View GitHub Profile ↗
-            </a>
+      {/* ================= 04 PROJECTS — showcase rows ================= */}
+      <section id="projects" className="py-24 sm:py-32 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeader index="04" eyebrow="Hands-on Engineering & Security Research" title="Featured Projects & Security Research" intro="Genuine security assessments, hands-on vulnerability laboratories, and practical toolkits. All projects link to public GitHub repositories." />
+          <div className="mb-10 flex justify-end">
+            <a href="https://github.com/simplyshahriar" target="_blank" rel="noopener noreferrer" className="font-mono text-xs text-[var(--accent-primary)] hover:underline">View GitHub Profile ↗</a>
           </div>
 
-          {/* FEATURED CASE STUDY: GoEdu Security Assessment */}
           {projects.length > 0 && (
-            <div className="mb-10 rounded-3xl border border-[var(--accent-primary)]/50 bg-[var(--bg-card)] p-6 sm:p-8 shadow-[var(--card-shadow)] relative overflow-hidden">
-              <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--accent-primary)_0%,transparent_100%)] opacity-[0.05]" />
-              <div className="relative flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-4">
-                <div className="flex items-center gap-2">
-                  <span className="rounded bg-[var(--accent-primary)] px-2.5 py-1 font-mono text-[11px] font-bold text-[var(--accent-contrast)] uppercase tracking-wider">
-                    FEATURED RESEARCH
-                  </span>
-                  <span className="font-mono text-xs text-[var(--accent-secondary)]">
-                    PROJECT REF: {projects[0].number}
-                  </span>
+            <article className="group relative overflow-hidden rounded-[2rem] border border-[var(--accent-primary)]/40 bg-[var(--bg-card)] shadow-[var(--card-shadow)]">
+              <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-[var(--accent-primary)]/[0.08] blur-[100px]" />
+              <div className="relative grid lg:grid-cols-12">
+                <div className="lg:col-span-2 flex lg:flex-col items-center lg:items-start justify-between gap-4 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] p-7 sm:p-9">
+                  <span className="font-display text-6xl sm:text-7xl font-bold leading-none text-[var(--accent-primary)]">{projects[0].number}</span>
+                  <span className="rounded-full border border-[var(--accent-primary)]/40 bg-[var(--accent-primary)]/10 px-3 py-1 font-mono text-[11px] text-[var(--accent-primary)]">{projects[0].status}</span>
                 </div>
-                <span className="rounded-full border border-[var(--accent-primary)]/40 bg-[var(--accent-primary)]/10 px-3 py-0.5 font-mono text-xs text-[var(--accent-primary)]">
-                  {projects[0].status}
-                </span>
-              </div>
-
-              <div className="mt-5 grid gap-6 lg:grid-cols-[1.4fr_1fr] relative">
-                <div className="space-y-4">
-                  <h3 className="font-display text-2xl sm:text-3xl font-bold text-[var(--text-main)]">
-                    {projects[0].title}
-                  </h3>
-
-                  <p className="text-sm sm:text-base leading-relaxed text-[var(--text-muted)]">
-                    {projects[0].description}
-                  </p>
-
-                  <div className="grid gap-3 pt-2 sm:grid-cols-2 font-mono text-xs">
-                    <div className="rounded border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-3">
-                      <span className="text-[var(--accent-primary)] block uppercase text-[10px]">Target</span>
-                      <span className="text-[var(--text-main)]">{projects[0].target}</span>
+                <div className="lg:col-span-10 p-7 sm:p-10">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--accent-secondary)]">Featured Research · {projects[0].category}</p>
+                  <h3 className="mt-3 max-w-3xl font-display text-3xl sm:text-4xl font-bold leading-tight">{projects[0].title}</h3>
+                  <p className="mt-4 max-w-3xl text-base leading-relaxed text-[var(--text-muted)]">{projects[0].description}</p>
+                  <div className="mt-8 grid gap-8 lg:grid-cols-2">
+                    <div>
+                      <dl className="grid gap-3 sm:grid-cols-2 font-mono text-xs">
+                        <div className="rounded-2xl bg-[var(--bg-secondary)] p-4">
+                          <dt className="text-[10px] uppercase tracking-widest text-[var(--accent-primary)]">Target</dt>
+                          <dd className="mt-1.5 text-[var(--text-main)]">{projects[0].target}</dd>
+                        </div>
+                        <div className="rounded-2xl bg-[var(--bg-secondary)] p-4">
+                          <dt className="text-[10px] uppercase tracking-widest text-[var(--accent-secondary)]">Activity</dt>
+                          <dd className="mt-1.5 text-[var(--text-main)]">{projects[0].activity}</dd>
+                        </div>
+                      </dl>
+                      <div className="mt-5 flex flex-wrap gap-1.5 font-mono text-[11px]">
+                        {projects[0].tags.map((t) => (
+                          <span key={t} className="rounded-full border border-[var(--accent-primary)]/30 bg-[var(--accent-primary)]/10 px-3 py-1 text-[var(--accent-primary)]">#{t}</span>
+                        ))}
+                      </div>
                     </div>
-                    <div className="rounded border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-3">
-                      <span className="text-[var(--accent-secondary)] block uppercase text-[10px]">Activity</span>
-                      <span className="text-[var(--text-main)]">{projects[0].activity}</span>
+                    <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-6 font-mono text-xs">
+                      <p className="border-b border-[var(--border-subtle)] pb-3 font-bold uppercase tracking-wider text-[var(--accent-primary)]">Methodology &amp; Responsible Disclosure</p>
+                      <p className="mt-4 text-[11px] leading-relaxed text-[var(--text-muted)]">Conducted structured security scanning followed by manual analysis to investigate web application posture. Observations and supporting evidence were preserved in structured reports.</p>
+                      <ul className="mt-4 space-y-1.5 border-t border-[var(--border-subtle)] pt-4 text-[11px] text-[var(--text-muted)]">
+                        <li>✓ Potential security issues identified</li>
+                        <li>✓ Security report PDF &amp; scanning archive prepared</li>
+                        <li>✓ Responsible communication with platform stakeholders</li>
+                      </ul>
                     </div>
                   </div>
-
-                  <div className="flex flex-wrap gap-1.5 font-mono text-[11px] pt-1">
-                    {projects[0].tags.map((t) => (
-                      <span
-                        key={t}
-                        className="rounded border border-[var(--accent-primary)]/30 bg-[var(--accent-primary)]/10 px-2 py-0.5 text-[var(--accent-primary)]"
-                      >
-                        #{t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-5 font-mono text-xs space-y-3">
-                  <p className="text-xs font-bold uppercase text-[var(--accent-primary)] border-b border-[var(--border-subtle)] pb-2">
-                    Methodology &amp; Responsible Disclosure
-                  </p>
-                  <p className="text-[11px] leading-relaxed text-[var(--text-muted)]">
-                    Conducted structured security scanning followed by manual analysis to investigate web application posture. Observations and supporting evidence were preserved in structured reports.
-                  </p>
-                  <div className="space-y-1 text-[11px] text-[var(--text-muted)] pt-1 border-t border-[var(--border-subtle)]">
-                    <p>✓ Potential security issues identified</p>
-                    <p>✓ Security report PDF &amp; scanning archive prepared</p>
-                    <p>✓ Responsible communication with platform stakeholders</p>
-                  </div>
-                  <div className="pt-2">
-                    <Link
-                      href={`/projects/${projects[0].slug}`}
-                      className="inline-flex items-center gap-1.5 rounded border border-[var(--accent-primary)] bg-[var(--accent-primary)] px-4 py-2 font-mono text-xs font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-secondary)] hover:border-[var(--accent-secondary)] transition-colors"
-                    >
-                      Read Full Case Study →
-                    </Link>
-                  </div>
+                  <Link href={`/projects/${projects[0].slug}`} className="mt-8 inline-flex items-center gap-2 rounded-full bg-[var(--accent-primary)] px-6 py-3 font-mono text-xs font-semibold text-[var(--accent-contrast)] transition-colors duration-200 hover:bg-[var(--accent-secondary)]">
+                    Read Full Case Study <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+                  </Link>
                 </div>
               </div>
-            </div>
+            </article>
           )}
 
-          {/* Other Genuine Projects Grid */}
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {projects.slice(1).map((p) => (
-              <div
-                key={p.number}
-                className="flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-[var(--card-shadow)] p-6 transition-all duration-200 hover:-translate-y-1 hover:border-[var(--border-hover)] hover:shadow-[var(--card-shadow-hover)]"
-              >
-                <div>
-                  <div className="flex items-center justify-between font-mono text-xs text-[var(--text-muted)] border-b border-[var(--border-subtle)] pb-3">
-                    <span className="text-[var(--accent-primary)]">/{p.number}</span>
-                    <span className="rounded bg-[var(--accent-primary)]/10 px-2 py-0.5 text-[10px] text-[var(--accent-primary)]">
-                      {p.status}
-                    </span>
+          {projects.slice(1).length > 0 && (
+            <div className="mt-6 border-t border-[var(--border-subtle)]">
+              {projects.slice(1).map((p) => (
+                <article key={p.number} className="group grid gap-4 border-b border-[var(--border-subtle)] py-8 transition-colors duration-200 hover:bg-[var(--bg-card)] sm:px-4 lg:grid-cols-12 lg:items-center">
+                  <span className="lg:col-span-2 font-display text-5xl font-bold text-[var(--text-subtle)]/40 transition-colors duration-200 group-hover:text-[var(--accent-primary)]">{p.number}</span>
+                  <div className="lg:col-span-7">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-secondary)]">{p.category} · {p.status}</p>
+                    <h3 className="mt-2 font-display text-2xl font-bold">{p.title}</h3>
+                    <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-muted)]">{p.description}</p>
+                    <div className="mt-3 flex flex-wrap gap-1.5 font-mono text-[10px]">
+                      {p.tags.map((t) => <span key={t} className="rounded-full border border-[var(--border-subtle)] px-2.5 py-1 text-[var(--text-muted)]">#{t}</span>)}
+                    </div>
                   </div>
-
-                  <p className="mt-4 font-mono text-[11px] uppercase tracking-wider text-[var(--accent-secondary)]">
-                    {p.category}
-                  </p>
-
-                  <h3 className="mt-2 font-display text-xl font-bold text-[var(--text-main)]">
-                    {p.title}
-                  </h3>
-
-                  <p className="mt-3 text-xs leading-relaxed text-[var(--text-muted)]">
-                    {p.description}
-                  </p>
-
-                  <div className="mt-4 flex flex-wrap gap-1.5 font-mono text-[10px]">
-                    {p.tags.map((t) => (
-                      <span
-                        key={t}
-                        className="rounded border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-2 py-0.5 text-[var(--text-muted)]"
-                      >
-                        #{t}
-                      </span>
-                    ))}
+                  <div className="lg:col-span-3 flex lg:justify-end gap-5 font-mono text-xs">
+                    <Link href={`/projects/${p.slug}`} className="text-[var(--accent-primary)] hover:underline">Read Details →</Link>
+                    {p.repoUrl && <a href={p.repoUrl} target="_blank" rel="noopener noreferrer" className="text-[var(--text-muted)] transition-colors duration-200 hover:text-[var(--accent-secondary)]">Code ↗</a>}
                   </div>
-                </div>
-
-                <div className="mt-6 border-t border-[var(--border-subtle)] pt-4 font-mono text-xs flex items-center justify-between gap-3">
-                  <Link
-                    href={`/projects/${p.slug}`}
-                    className="inline-flex items-center gap-1.5 text-[var(--accent-primary)] hover:underline"
-                  >
-                    <span>Read Details</span>
-                    <span>→</span>
-                  </Link>
-                  {p.repoUrl && (
-                    <a
-                      href={p.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[var(--text-muted)] hover:text-[var(--accent-secondary)] transition-colors"
-                    >
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                      <span>Code</span>
-                    </a>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-
+                </article>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
-      {/* ================= 6. CERTIFICATIONS ================= */}
+      {/* ================= 05 CERTIFICATIONS ================= */}
       <CertificationsGallery />
 
-      {/* ================= 7. RESEARCH NOTES ================= */}
-      <section id="research" className="py-24 sm:py-32 border-b border-[var(--border-subtle)] bg-[var(--bg-main)]">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-
-          <div className="mb-16 text-center max-w-3xl mx-auto">
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-[var(--accent-primary)]">
-              {"Technical Documentation & Learning"}
-            </p>
-            <h2 className="mt-2 font-display text-4xl sm:text-5xl font-bold tracking-tight text-[var(--text-main)]">
-              Research Notes &amp; Knowledge Base
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-[var(--text-muted)] max-w-2xl mx-auto">
-              Structured documentation of security research methodology, testing checklists, and vulnerability classification principles gathered through authorized labs and independent study.
-            </p>
-          </div>
-
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              {
-                title: "Web Application Security Fundamentals",
-                category: "WEB SECURITY",
-                slug: "web-application-security",
-                desc: "Core concepts, common risks (OWASP Top 10), testing methodology, and a structured learning path for web application penetration testing.",
-              },
-              {
-                title: "Reconnaissance & OSINT Fundamentals",
-                category: "OSINT & RECON",
-                slug: "osint-recon-fundamentals",
-                desc: "Research methodology, source verification, passive information gathering, and responsible use of publicly available information for attack surface mapping.",
-              },
-              {
-                title: "Responsible Security Research Practices",
-                category: "METHODOLOGY",
-                slug: "responsible-security-research",
-                desc: "Scope definition, authorization, evidence collection, clear reporting, and ethical boundaries for coordinated vulnerability disclosure.",
-              },
-            ].map((r, i) => (
-              <Link
-                key={i}
-                href={`/research/${r.slug}`}
-                className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-[var(--card-shadow)] p-6 space-y-3 transition-all duration-200 hover:-translate-y-1 hover:border-[var(--border-hover)] hover:shadow-[var(--card-shadow-hover)]"
-              >
-                <div className="flex items-center justify-between font-mono text-[10px]">
-                  <span className="text-[var(--accent-primary)] uppercase">{r.category}</span>
-                  <span className="rounded bg-[var(--accent-primary)]/10 px-2 py-0.5 text-[var(--accent-primary)]">READ NOTE</span>
+      {/* ================= 06 RESEARCH — list rows ================= */}
+      <section id="research" className="py-24 sm:py-32 border-b border-[var(--border-subtle)]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeader index="06" eyebrow="Technical Documentation & Learning" title="Research Notes & Knowledge Base" intro="Structured documentation of security research methodology, testing checklists, and vulnerability classification principles gathered through authorized labs and independent study." />
+          <div className="border-t border-[var(--border-subtle)]">
+            {researchNotes.map((r, i) => (
+              <Link key={r.slug} href={`/research/${r.slug}`} className="group grid gap-3 border-b border-[var(--border-subtle)] py-8 transition-colors duration-200 hover:bg-[var(--bg-secondary)] sm:px-4 lg:grid-cols-12 lg:items-center">
+                <span className="lg:col-span-1 font-mono text-sm text-[var(--accent-primary)]">{String(i + 1).padStart(2, "0")}</span>
+                <div className="lg:col-span-8">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[var(--accent-secondary)]">{r.category}</p>
+                  <h3 className="mt-2 font-display text-2xl sm:text-3xl font-bold transition-colors duration-200 group-hover:text-[var(--accent-primary)]">{r.title}</h3>
+                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-muted)]">{r.desc}</p>
                 </div>
-                <h3 className="font-display text-lg font-bold text-[var(--text-main)] group-hover:text-[var(--accent-primary)] transition-colors">
-                  {r.title}
-                </h3>
-                <p className="text-xs leading-relaxed text-[var(--text-muted)]">
-                  {r.desc}
-                </p>
+                <span className="lg:col-span-3 flex items-center gap-3 font-mono text-[11px] uppercase tracking-widest text-[var(--text-muted)] lg:justify-end">
+                  Read Note
+                  <span aria-hidden="true" className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-subtle)] text-base transition-all duration-200 group-hover:border-[var(--accent-primary)] group-hover:bg-[var(--accent-primary)] group-hover:text-[var(--accent-contrast)]">→</span>
+                </span>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ================= 8. JOURNEY TIMELINE ================= */}
+      {/* ================= 07 JOURNEY — timeline ================= */}
       <section id="journey" className="py-24 sm:py-32 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-
-          <div className="mb-16 text-center max-w-3xl mx-auto">
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-[var(--accent-primary)]">
-              {"Continuous Technical Learning"}
-            </p>
-            <h2 className="mt-2 font-display text-4xl sm:text-5xl font-bold tracking-tight text-[var(--text-main)]">
-              Learning Journey &amp; Milestones
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-[var(--text-muted)] max-w-2xl mx-auto">
-              A public record of project milestones, skill acquisition, and research progression from 2024 to present.
-            </p>
-          </div>
-
-          <div className="relative mx-auto max-w-3xl">
-            {/* Vertical connecting line */}
-            <div
-              aria-hidden="true"
-              className="absolute left-[23px] sm:left-[27px] top-4 bottom-4 w-px bg-[var(--border-subtle)]"
-            />
-
-            <div className="space-y-6 sm:space-y-8 relative">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeader index="07" eyebrow="Continuous Technical Learning" title="Learning Journey & Milestones" intro="A public record of project milestones, skill acquisition, and research progression from 2024 to present." />
+          <div className="relative ml-2 sm:ml-0">
+            <div aria-hidden="true" className="absolute left-[7px] top-2 bottom-2 w-px bg-[var(--border-subtle)] lg:left-1/2" />
+            <div className="space-y-12 lg:space-y-0">
               {journeyMilestones.map((milestone, i) => {
                 const isCurrent = milestone.year === "2026+";
+                const left = i % 2 === 0;
                 return (
                   <motion.div
                     key={milestone.year}
                     initial={reduceMotion ? false : { opacity: 0, y: 14 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.28, delay: reduceMotion ? 0 : i * 0.05, ease: "easeOut" }}
-                    className="group relative flex items-start gap-4 sm:gap-6"
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{ duration: 0.28, ease: "easeOut" }}
+                    className={`group relative pl-10 lg:w-1/2 lg:pl-0 lg:pb-16 ${left ? "lg:pr-16 lg:text-right" : "lg:ml-auto lg:pl-16"}`}
                   >
-                    {/* Year Indicator */}
-                    <div
-                      className={`relative z-10 flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-xl border font-mono text-xs sm:text-sm font-bold shadow-[var(--card-shadow)] transition-all duration-200 ${
-                        isCurrent
-                          ? "border-[var(--accent-primary)]/50 bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] group-hover:bg-[var(--accent-primary)] group-hover:text-[var(--accent-contrast)]"
-                          : "border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--accent-primary)] group-hover:border-[var(--accent-primary)] group-hover:bg-[var(--accent-primary)] group-hover:text-[var(--accent-contrast)]"
-                      }`}
-                    >
-                      <span>{milestone.year}</span>
+                    <span aria-hidden="true" className={`absolute top-2 h-[15px] w-[15px] rounded-full border-2 border-[var(--bg-secondary)] ${isCurrent ? "bg-[var(--accent-primary)]" : "bg-[var(--text-subtle)]"} left-0 ${left ? "lg:left-auto lg:-right-[8px]" : "lg:-left-[7px]"}`} />
+                    <p className="font-display text-5xl sm:text-6xl font-bold tracking-tight text-[var(--accent-primary)]">{milestone.year}</p>
+                    <div className={`mt-3 flex flex-wrap items-center gap-3 ${left ? "lg:justify-end" : ""}`}>
+                      <h3 className="font-display text-xl sm:text-2xl font-bold">{milestone.title}</h3>
+                      <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">{isCurrent ? "Active" : `Phase 0${i + 1}`}</span>
                     </div>
-
-                    {/* Content Card */}
-                    <div className="flex-1 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-[var(--card-shadow)] p-5 sm:p-6 shadow-[var(--card-shadow)] transition-all duration-200 group-hover:border-[var(--border-hover)] group-hover:shadow-[var(--card-shadow-hover)]">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h3 className="font-display text-lg sm:text-xl font-bold text-[var(--text-main)] transition-colors duration-200 group-hover:text-[var(--accent-primary)]">
-                          {milestone.title}
-                        </h3>
-                        <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
-                          {isCurrent ? "Active" : `Phase 0${i + 1}`}
-                        </span>
-                      </div>
-                      <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-muted)]">
-                        {milestone.description}
-                      </p>
-                    </div>
+                    <p className={`mt-3 max-w-md text-sm leading-relaxed text-[var(--text-muted)] ${left ? "lg:ml-auto" : ""}`}>{milestone.description}</p>
                   </motion.div>
                 );
               })}
@@ -796,28 +565,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ================= 9. CONTACT ================= */}
-      <section id="contact" className="py-24 sm:py-32 bg-[var(--bg-main)] relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-1/4 top-1/2 -translate-y-1/2 h-[450px] w-[500px] rounded-full bg-[var(--accent-primary)]/[0.03] blur-[140px]"
-        />
-
-        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-
-          <div className="mb-14 max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-primary)]/30 bg-[var(--accent-primary)]/[0.08] px-3.5 py-1 font-mono text-xs text-[var(--accent-primary)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-primary)] animate-pulse" />
-              <span>DIRECT CHANNELS &amp; COMMUNICATIONS</span>
-            </div>
-            <h2 className="mt-4 font-display text-3xl sm:text-5xl font-bold tracking-tight text-[var(--text-main)]">
-              Contact Me
-            </h2>
-            <p className="mt-3 text-base text-[var(--text-muted)] leading-relaxed">
-              Have a security project, collaboration idea, or professional inquiry? Let&apos;s connect. Open for web application penetration testing, vulnerability research, reverse engineering, digital forensics, and authorized security assessments.
-            </p>
-          </div>
-
+      {/* ================= 08 CONTACT — split ================= */}
+      <section id="contact" className="relative overflow-hidden py-24 sm:py-32">
+        <div aria-hidden="true" className="pointer-events-none absolute -left-40 bottom-0 h-[450px] w-[500px] rounded-full bg-[var(--accent-primary)]/[0.05] blur-[150px]" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeader index="08" eyebrow="Direct Channels & Communications" title="Contact Me" intro="Have a security project, collaboration idea, or professional inquiry? Let's connect. Open for web application penetration testing, vulnerability research, reverse engineering, digital forensics, and authorized security assessments." />
           <div className="grid gap-8 lg:grid-cols-12 items-start">
 
             {/* Direct Connect & Info Cards (5 Cols) */}
@@ -1042,7 +794,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
     </main>
   );
 }
